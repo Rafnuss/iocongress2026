@@ -4,6 +4,7 @@
  */
 "use strict";
 
+const APP_VERSION = new URL(document.currentScript?.src || location.href).searchParams.get("v") || "dev";
 const TZ = "America/Merida";
 const UTC_OFFSET_H = -6; // Mérida has no DST
 const STORE_KEY = "ioc26-planner-v1";
@@ -95,7 +96,7 @@ async function init() {
   tick();
   setInterval(tick, 30000);
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.register(`sw.js?v=${APP_VERSION}`).catch(() => {});
   }
 }
 

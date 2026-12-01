@@ -36,4 +36,6 @@ evening round tables have no abstract; see `data/abstracts_issues.md`.
 Vanilla JS, no build step. `python3 -m http.server 8000` at the repo root, open
 `/app/`. It fetches `../data/programme.json`, plus optional `../data/talk_abstracts.json`
 and `../data/my-picks.json`. State (stars, conflict choices) is in localStorage.
-Bump `VERSION` in `app/sw.js` when shipping data changes.
+For every app change, bump the `?v=` number on the two asset lines in `app/index.html`: the
+live domain is behind Cloudflare, which caches JS/CSS for 4 h (HTML and JSON refresh within
+10 min). `app.js` and `sw.js` read the release number from that query string.
