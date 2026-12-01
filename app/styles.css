@@ -280,3 +280,23 @@ a.pill { text-decoration: none; }
 .map-notes { margin: 6px 0 8px; padding-left: 18px; font-size: 14px; }
 .map-notes li { margin: 3px 0; }
 .room[data-room] { cursor: pointer; }
+
+/* ---------- suggest talks for me ---------- */
+.topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.topic-chips:empty { display: none; }
+.topic-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-radius: 999px; background: var(--suggest-soft); color: var(--suggest); font-size: 14px; font-weight: 600; }
+.topic-chip span { font-size: 11px; opacity: .7; }
+.topic-idea { padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+.inline-form { display: flex; gap: 8px; }
+.inline-form input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); outline: none; }
+.inline-form input:focus { border-color: var(--accent); }
+.btn[disabled] { opacity: .5; }
+.oa-hits { margin-top: 8px; overflow: hidden; }
+.oa-hit { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); }
+.oa-hit:first-child { border-top: 0; }
+.oa-hit:active { background: var(--surface-2); }
+.talk .why { font-size: 12px; color: var(--suggest); margin-top: 3px; }
+.filter-chip.suggest { color: var(--suggest); }
+.filter-chip.suggest[aria-pressed="true"] { background: var(--suggest-soft); border-color: var(--suggest); }
+.back-link { display: inline-block; margin-bottom: 4px; text-decoration: none; font-weight: 600; }
+.sug-preview .talk.suggested:not(.starred) { background: none; }

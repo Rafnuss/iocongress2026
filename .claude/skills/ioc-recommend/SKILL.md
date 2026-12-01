@@ -9,6 +9,12 @@ Goal: a `data/my-picks.json` (and a phone link) with at most one suggested talk 
 time slot plus a few posters per poster session, each with a one-line reason the
 user will recognise as theirs. The app shows these as "✦ suggested".
 
+The app can also do a quick version itself (✦ Suggest talks for me: topics typed on the
+phone, optionally seeded from the user's OpenAlex papers, ranked with BM25 in
+`app/app.js`). What Claude adds is reading the abstracts and judging fit, so use this
+skill when the user wants that closer read; mention the in-app option if they just
+want something fast. Picks loaded from here replace in-app topic suggestions.
+
 ## 1. Build the profile (ask, don't guess)
 
 Ask the user, in one message, for whatever they are happy to share:

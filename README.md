@@ -14,13 +14,18 @@ talks ahead of time and then tells you, live, which room to be in and what else 
   other stays as a backup), room changes with no gap are highlighted. Share as a link
   or export to your calendar (.ics).
 - **Posters** — all three poster sessions, searchable.
+- **✦ Suggest talks for me** — type a few topics you work on (or find yourself on
+  [OpenAlex](https://openalex.org) and start from the keywords of your recent papers).
+  Your phone ranks every talk and poster by title and abstract and marks the best one
+  per time slot with ✦; each talk also lists similar talks and posters. Only the name
+  or ORCID you search for is sent to OpenAlex, from your phone; nothing else leaves it.
 
 Works offline once opened, and can be installed to the home screen
 (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app).
 
 ## Get talks picked for you with Claude
 
-Clone the repo, open it with [Claude Code](https://claude.com/claude-code), and say
+For a closer read than the in-app ✦ suggestions, clone the repo, open it with [Claude Code](https://claude.com/claude-code), and say
 something like *"recommend talks for me — I work on …"* (or give your ORCID). Claude
 uses the `ioc-recommend` skill: it ranks every talk and poster against your interests
 with `scripts/match_talks.py`, reads the abstracts, and writes `data/my-picks.json`.

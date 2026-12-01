@@ -27,6 +27,8 @@ const S = {
   abstracts: {}, suggestions: {}, suggestMeta: null,
   tab: "now", day: null, layout: "time", query: "", onlyStarred: false, onlySuggested: false, posterSession: 1,
   stars: new Set(), chosen: {}, simTime: "", theme: "auto", seenWelcome: false,
+  profile: { topics: [], author: null }, // "Suggest talks for me": your topics (+ the OpenAlex profile they came from)
+  oa: { busy: false, msg: "", results: [] }, abstractsReady: null,
 };
 
 function load() {
@@ -39,12 +41,13 @@ function load() {
     S.theme = raw.theme || "auto";
     S.seenWelcome = !!raw.seenWelcome;
     if (raw.suggestions) { S.suggestions = raw.suggestions; S.suggestMeta = raw.suggestMeta || null; }
+    if (raw.profile) S.profile = { topics: raw.profile.topics || [], author: raw.profile.author || null };
   } catch (e) { /* private mode etc. */ }
 }
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      stars: [...S.stars], chosen: S.chosen, layout: S.layout, simTime: S.simTime, theme: S.theme, seenWelcome: S.seenWelcome,
+      stars: [...S.stars], chosen: S.chosen, layout: S.layout, simTime: S.simTime, theme: S.theme, seenWelcome: S.seenWelcome, profile: S.profile,
       suggestions: S.suggestMeta?.imported ? S.suggestions : undefined, suggestMeta: S.suggestMeta?.imported ? S.suggestMeta : undefined,
     }));
   } catch (e) { /* ignore */ }
@@ -86,7 +89,7 @@ async function init() {
   const n = now();
   S.day = S.days.includes(n.date) ? n.date : S.days.find((x) => x > n.date) || S.days[1];
   // optional extras (silently skipped when missing)
-  fetch("../data/talk_abstracts.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { S.abstracts = j; } }).catch(() => {});
+  S.abstractsReady = fetch("../data/talk_abstracts.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { S.abstracts = j; IDX.built = false; } }).catch(() => {});
   if (!S.suggestMeta?.imported) {
     fetch("../data/my-picks.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) { setSuggestions(j, false); render(); } }).catch(() => {});
   }
@@ -100,11 +103,23 @@ async function init() {
   }
 }
 
-function setSuggestions(j, imported) {
+/** `imported`: keep across reloads and don't let data/my-picks.json replace them. */
+function setSuggestions(j, imported, source = "file") {
   S.suggestions = {};
   (j.picks || []).forEach((p) => { if (S.byId.has(p.id)) S.suggestions[p.id] = { score: p.score ?? null, reason: p.reason || "" }; });
-  S.suggestMeta = { profile: j.profile || null, generated: j.generated || null, count: Object.keys(S.suggestions).length, imported };
+  S.suggestMeta = { profile: j.profile || null, generated: j.generated || null, count: Object.keys(S.suggestions).length, imported, source };
   save();
+}
+/** Recompute the ✦ suggestions from the topics in S.profile. */
+function applyTopics() {
+  const topics = S.profile.topics;
+  if (!topics.length) {
+    if (S.suggestMeta?.source === "topics") { S.suggestions = {}; S.suggestMeta = null; S.onlySuggested = false; }
+    save();
+    return;
+  }
+  const picks = pickSuggestions(rankByTopics(topics));
+  setSuggestions({ picks, profile: { summary: `Your topics: ${topics.join(", ")}` } }, true, "topics");
 }
 
 // ------------------------------------------------------------------ picks / conflicts
@@ -143,8 +158,191 @@ function updateBadge() {
   $("#plan-count").textContent = n || "";
 }
 
+// ------------------------------------------------------------------ topic matching (runs on the phone)
+// BM25 over talk/poster titles (x3), session titles (x1.5) and abstracts (x1).
+// A topic matches its own words, their plural/singular, and close variants
+// (migration ~ migratory, urban ~ urbanization). Same spirit as scripts/match_talks.py.
+const STOP = new Set(`a about above after again against all also am an and any are as at be because been before being below
+between both but by can could did do does doing down during each few for from further had has have having he her here
+hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on
+once only or other our ours ourselves out over own same she should so some such than that the their theirs them
+themselves then there these they this those through to too under until up very was we were what when where which while
+who whom why will with you your yours yourself yourselves using use used based across among within new study studies
+show shows shown results result data analysis approach approaches research however here two three one first may
+bird birds avian species population populations individuals individual effects effect role patterns pattern case evidence
+whether well different including high low large small thus found find findings understanding insights
+provide provides suggest suggests potential important increase increased via toward towards novel review implications
+impact impacts factors factor assessment response responses relationship relationships levels level time across
+long term using during their our lessons perspectives perspective challenges opportunities future current recent
+ecology ecological biology biological conservation management global regional local change changes
+success variation consequences drivers determinants mechanisms context conditions framework tool tools method methods
+author authors correction erratum corrigendum reply comment comments editorial preprint supplementary`.split(/\s+/));
+const normTxt = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const stemW = (w) => (w.length > 4 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 3 && w.endsWith("s") && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w);
+/** Content words of a text, lightly stemmed; `surf` collects a readable form per stem. */
+function words(text, surf) {
+  const out = [];
+  for (const raw of normTxt(text).match(/[a-z][a-z0-9]{2,}/g) || []) {
+    if (STOP.has(raw)) continue;
+    const w = stemW(raw);
+    if (STOP.has(w)) continue;
+    if (surf && !surf.has(w)) surf.set(w, raw);
+    out.push(w);
+  }
+  return out;
+}
+const bigrams = (ws) => ws.slice(1).map((w, i) => `${ws[i]} ${w}`);
+const MATCH_FIELDS = [["title", 3], ["session_title", 1.5], ["abstract", 1]];
+const IDX = { built: false, docs: [], df: new Map(), N: 0, avgLen: 1, uni: [], variants: new Map() };
+
+function buildIndex() {
+  if (IDX.built) return IDX;
+  IDX.df = new Map(); IDX.variants = new Map();
+  IDX.docs =[...S.talks, ...S.posters].map((it) => {
+    const tf = new Map();
+    let len = 0;
+    for (const [f, wt] of MATCH_FIELDS) {
+      const txt = f === "abstract" ? S.abstracts[it.id]?.abstract : f === "session_title" && /^P\d/.test(it.id) ? "" : it[f];
+      const ws = words(txt);
+      for (const t of [...ws, ...bigrams(ws)]) tf.set(t, (tf.get(t) || 0) + wt);
+      len += ws.length * wt;
+    }
+    tf.forEach((_, t) => IDX.df.set(t, (IDX.df.get(t) || 0) + 1));
+    return { id: it.id, tf, len };
+  });
+  IDX.N = IDX.docs.length;
+  IDX.avgLen = IDX.docs.reduce((s, d) => s + d.len, 0) / IDX.N || 1;
+  IDX.uni = [...IDX.df.keys()].filter((t) => !t.includes(" "));
+  IDX.built = true;
+  return IDX;
+}
+const idfOf = (t) => { const df = IDX.df.get(t) || 0; return Math.log(1 + (IDX.N - df + 0.5) / (df + 0.5)); };
+function bm25(doc, t) {
+  const tf = doc.tf.get(t);
+  if (!tf) return 0;
+  const k1 = 1.2, b = 0.75;
+  return idfOf(t) * (tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * doc.len) / IDX.avgLen));
+}
+/** Index terms one word stands for: itself, longer words starting with it, and same-root words. */
+function variantsOf(w) {
+  if (IDX.variants.has(w)) return IDX.variants.get(w);
+  const out = new Map([[w, 1]]);
+  if (w.length >= 4) {
+    // urban -> urbanization, nest -> nesting; not plastic -> plasticity, song -> songbird
+    const SUFFIX = /^(e?s|e?d|ing|er|ers|al|ally|ic|ical|ation|ations|i[sz]ation|i[sz]e|i[sz]ed|i[sz]ing|ory)$/;
+    const root = w.length >= 8 ? w.slice(0, Math.max(5, w.length - 3)) : null; // migration ~ migratory
+    for (const v of IDX.uni) {
+      if (v === w) continue;
+      if (v.startsWith(w) && SUFFIX.test(v.slice(w.length))) out.set(v, 0.8);
+      else if (root && v.startsWith(root) && Math.abs(v.length - w.length) <= 3) out.set(v, 0.5);
+    }
+  }
+  IDX.variants.set(w, out);
+  return out;
+}
+/** A topic ("barn owls", "light-level geolocation") as weighted index terms. */
+function topicTerms(topic) {
+  const ws = words(topic);
+  const terms = new Map();
+  bigrams(ws).forEach((t) => terms.set(t, 1));
+  const wu = ws.length > 1 ? 0.5 / ws.length : 1;
+  ws.forEach((w) => variantsOf(w).forEach((f, v) => terms.set(v, Math.max(terms.get(v) || 0, wu * f))));
+  return terms;
+}
+/** Rank every talk and poster against a list of topics. */
+function rankByTopics(topics) {
+  buildIndex();
+  const qs = topics.map((label) => ({ label, terms: topicTerms(label) })).filter((q) => q.terms.size);
+  const out = [];
+  const top = qs.map(() => 0); // best match of each topic, to set the cut-off
+  for (const d of IDX.docs) {
+    let s = 0;
+    const hits = [];
+    qs.forEach((q, i) => {
+      let best = 0, sum = 0;
+      q.terms.forEach((wt, t) => { const x = wt * bm25(d, t); sum += x; if (x > best) best = x; });
+      const c = best + 0.3 * (sum - best);
+      if (c > 0) { s += c; hits.push([q.label, c]); top[i] = Math.max(top[i], c); }
+    });
+    if (!hits.length) continue;
+    s *= 1 + 0.15 * (hits.length - 1);
+    out.push({ id: d.id, s, hits: hits.sort((a, b) => b[1] - a[1]).map((h) => h[0]) });
+  }
+  out.sort((a, b) => b.s - a.s);
+  // keep matches at least 30% as strong as a typical topic's best match
+  const tops = top.filter(Boolean).sort((a, b) => a - b);
+  out.floor = tops.length ? 0.3 * tops[Math.floor(tops.length / 2)] : 0;
+  return out;
+}
+/** Best talk per time slot (no clashes) + best posters per poster session. */
+function pickSuggestions(ranked, maxTalks = 30, postersPer = 6) {
+  if (!ranked.length) return [];
+  const floor = ranked.floor ?? ranked[0].s * 0.25;
+  const picks = [], taken = [], perPoster = {};
+  for (const r of ranked) {
+    if (r.s < floor) break;
+    const it = S.byId.get(r.id);
+    const reason = `matches: ${r.hits.slice(0, 4).join(", ")}`;
+    if (/^P\d/.test(r.id)) {
+      const k = it.session;
+      if ((perPoster[k] = (perPoster[k] || 0) + 1) <= postersPer) picks.push({ id: r.id, score: +r.s.toFixed(2), reason });
+    } else if (taken.length < maxTalks && !taken.some((x) => overlaps(x, it))) {
+      taken.push(it);
+      picks.push({ id: r.id, score: +r.s.toFixed(2), reason });
+    }
+  }
+  return picks;
+}
+/** Talks and posters closest to one item (its most distinctive terms as the query). */
+function similarTo(id, n = 5) {
+  buildIndex();
+  const me = IDX.docs.find((d) => d.id === id);
+  if (!me) return [];
+  const q = [...me.tf.entries()].filter(([t]) => (IDX.df.get(t) || 0) >= 2).map(([t, tf]) => [t, Math.log(1 + tf) * idfOf(t)])
+    .sort((a, b) => b[1] - a[1]).slice(0, 14);
+  const self = S.byId.get(id);
+  return IDX.docs.filter((d) => d.id !== id).map((d) => ({ id: d.id, s: q.reduce((s, [t, w]) => s + w * bm25(d, t), 0) }))
+    .filter((r) => r.s > 0 && !(self.session_id && S.byId.get(r.id).session_id === self.session_id))
+    .sort((a, b) => b.s - a.s).slice(0, n).map((r) => S.byId.get(r.id));
+}
+/** Topic suggestions from a set of texts (paper titles, keywords), ranked by how
+ * often they recur in the texts and how specific they are in the IOC programme. */
+function topicsFromTexts(texts, max = 8) {
+  buildIndex();
+  const uf = new Map(), surf = new Map();
+  texts.forEach(([txt, wt]) => {
+    const ws = words(txt, surf);
+    new Set([...ws, ...bigrams(ws)]).forEach((t) => uf.set(t, (uf.get(t) || 0) + wt));
+  });
+  const minUf = texts.length >= 10 ? 2 : 1;
+  const cand = [...uf.entries()].filter(([t, u]) => { const df = IDX.df.get(t) || 0; return u >= minUf && df >= 2 && df <= IDX.N * 0.2; })
+    // rare in the programme = specific, but a term only 2-3 talks mention finds little
+    .map(([t, u]) => ({ t, u, s: u * idfOf(t) * Math.min(1, (IDX.df.get(t) || 0) / 4) * (t.includes(" ") ? 1.3 : 1) })).sort((a, b) => b.s - a.s);
+  const sel = [];
+  const covered = (w) => sel.some((x) => x.t.split(" ").includes(w));
+  for (const c of cand) {
+    if (sel.length >= max) break;
+    const parts = c.t.split(" ");
+    if (parts.length === 1) {
+      if (covered(c.t)) continue;
+      // "depression" mostly as "inbreeding depression" while "inbreeding" is already in
+      const phrase = [...uf.entries()].some(([t, u]) => u >= 0.7 * c.u && t.includes(" ") && t.split(" ").includes(c.t) && t.split(" ").some((w) => w !== c.t && covered(w)));
+      if (!phrase) sel.push(c);
+      continue;
+    }
+    // "owls tyto" (from "barn owls (Tyto alba)") overlaps a phrase we already have
+    if (parts.some((p) => sel.some((x) => x.t.includes(" ") && x.t.split(" ").includes(p)))) continue;
+    const inside = sel.filter((x) => parts.includes(x.t));
+    if (inside.length === 2) continue;
+    if (inside.length === 1 && c.u < 0.6 * inside[0].u) continue;
+    inside.forEach((x) => sel.splice(sel.indexOf(x), 1));
+    sel.push(c);
+  }
+  return sel.map((c) => c.t.split(" ").map((w) => surf.get(w) || w).join(" "));
+}
+
 // ------------------------------------------------------------------ rendering helpers
-const roomChip = (r, big = false) => ROOM_INFO[r]
+const roomChip =(r, big = false) => ROOM_INFO[r]
   ? `<span class="room${big ? " big" : ""}" style="--rc:${roomVar(r)}" data-room="${esc(r)}" role="button" tabindex="0" aria-label="Room ${esc(r)}: show on map">${esc(r)}</span>`
   : `<span class="room${big ? " big" : ""}" style="--rc:${roomVar(r)}">${esc(r || "—")}</span>`;
 
@@ -237,19 +435,21 @@ function talkRow(t, opts = {}) {
   const st = S.stars.has(t.id);
   const sg = S.suggestions[t.id];
   const live = isLive(t);
-  const cls = ["talk", st && "starred", sg && "suggested", st && isPrimary(t) && planForDay(t.day).some((g) => g.conflict && g.items.includes(t)) && "primary"].filter(Boolean).join(" ");
+  const poster = /^P\d/.test(t.id);
+  const cls = ["talk", st && "starred", sg && "suggested", st && !poster && isPrimary(t) && planForDay(t.day).some((g) => g.conflict && g.items.includes(t)) && "primary"].filter(Boolean).join(" ");
   const meta = [
     opts.showTime ? `<span class="pill">${DAY_LABEL[t.day]} · ${t.start}–${t.end}</span>` : "",
     live ? '<span class="pill" style="color:var(--now)">● now</span>' : "",
-    sg ? `<span class="pill suggest" title="${esc(sg.reason)}">✦ suggested</span>` : "",
+    sg && !opts.reason ? `<span class="pill suggest" title="${esc(sg.reason)}">✦ suggested</span>` : "",
   ].join("");
   return `<div class="${cls}" data-id="${esc(t.id)}">
-    ${roomChip(t.room)}
+    ${poster ? `<span class="room" style="--rc:var(--muted)">${esc(t.id)}</span>` : roomChip(t.room)}
     <div class="main" data-open="${esc(t.id)}">
       <div class="ttl">${hl(t.title || "(untitled)")}</div>
       <div class="who">${hl(t.presenter || "")}</div>
-      ${opts.hideSession ? "" : `<div class="ses">${esc(t.session_code)} · ${hl(t.session_title || TYPE_LABEL[t.session_type] || "")}</div>`}
+      ${opts.hideSession ? "" : `<div class="ses">${poster ? `Poster session ${esc(t.session)}` : `${esc(t.session_code)} · ${hl(t.session_title || TYPE_LABEL[t.session_type] || "")}`}</div>`}
       ${meta ? `<div class="meta">${meta}</div>` : ""}
+      ${opts.reason && sg ? `<div class="why">✦ ${esc(sg.reason)}</div>` : ""}
     </div>
     ${starBtn(t.id, t.title)}
   </div>`;
@@ -357,7 +557,7 @@ function viewNow() {
     const g = groups.find((x) => x.primary === nextPick);
     if (g?.conflict) h += `<div class="small muted" style="margin:-2px 0 8px 4px">Backup: ${g.items.filter((x) => x !== nextPick).map((x) => `${roomChip(x.room)} ${esc(x.presenter)}`).join(", ")}</div>`;
   } else if (!livePick && !S.stars.size && S.seenWelcome) {
-    h += `<div class="tip">☆ Star talks in <a href="#" data-tab-go="programme">Programme</a> and this screen will tell you which room to go to.</div>`;
+    h += `<div class="tip">☆ Star talks in <a href="#" data-tab-go="programme">Programme</a> and this screen will tell you which room to go to. Not sure where to start? <a href="#" data-action="suggest">✦ Get suggestions</a></div>`;
   }
 
   // alternatives
@@ -378,11 +578,11 @@ function welcomeCard() {
   return `<div class="card welcome">
     <div class="welcome-title">Welcome to the IOC 2026 planner</div>
     <ol>
-      <li><b>Tap ☆</b> on the talks you'd like to see.</li>
+      <li><b>Tap ☆</b> on the talks you'd like to see, or let the app <b>✦ suggest</b> some from your research topics.</li>
       <li>During the congress, this screen tells you <b>which room to go to</b> and what else is on.</li>
       <li>Add it to your home screen: it works <b>offline</b>.</li>
     </ol>
-    <div class="row"><button class="btn primary" data-action="welcome-browse">Browse the programme</button><button class="btn" data-action="welcome-dismiss">Got it</button></div>
+    <div class="row" style="flex-wrap:wrap"><button class="btn primary" data-action="welcome-browse">Browse the programme</button><button class="btn" data-action="suggest">✦ Suggest talks for me</button><button class="btn" data-action="welcome-dismiss">Got it</button></div>
   </div>`;
 }
 function pickCard(t, n) {
@@ -402,11 +602,12 @@ function sortRooms(list) {
 function toolbar() {
   return `<div class="toolbar">
     <label class="search">${SEARCH_SVG}<input id="q" type="search" placeholder="Search talks or speakers" value="${esc(S.query)}" autocomplete="off" aria-label="Search talks or speakers"></label>
-    ${Object.keys(S.suggestions).length ? `<button class="filter-chip" data-filter="suggested" aria-pressed="${S.onlySuggested}">✦ Suggested</button>` : ""}
+    ${Object.keys(S.suggestions).length ? `<button class="filter-chip suggest" data-filter="suggested" aria-pressed="${S.onlySuggested}">✦ Suggested</button>` : `<button class="filter-chip suggest" data-action="suggest">✦ Suggest for me</button>`}
   </div>`;
 }
 function viewProgramme() {
   let h = toolbar();
+  if (S.onlySuggested && !S.query.trim()) h += `<div class="small muted" style="margin:-2px 0 6px">Showing ✦ suggestions only · <a href="#" data-action="suggest">edit topics</a></div>`;
   if (S.query.trim()) {
     const res = filtered(S.talks);
     const pres = S.posters.filter((p) => matches({ ...p, session_title: "poster" }, S.query));
@@ -521,17 +722,18 @@ function viewPlan() {
   const sugIds = Object.keys(S.suggestions);
   if (sugIds.length) {
     const unstarred = sugIds.filter((id) => !S.stars.has(id));
+    const fromTopics = S.suggestMeta?.source === "topics";
     h += `<div class="card" style="padding:12px 14px;margin-bottom:12px;border-left:4px solid var(--suggest)">
       <div class="row"><b>✦ ${sugIds.length} suggestions</b><span class="spacer"></span>${unstarred.length ? `<button class="btn" data-action="star-suggested">Star all ${unstarred.length}</button>` : '<span class="pill">all starred</span>'}</div>
-      ${S.suggestMeta?.profile?.summary ? `<div class="small muted" style="margin-top:4px">Profile: ${esc(S.suggestMeta.profile.summary)}</div>` : ""}
-      <div class="small" style="margin-top:6px"><a href="#" data-action="show-suggested">See them in the programme</a></div>
+      ${S.suggestMeta?.profile?.summary ? `<div class="small muted" style="margin-top:4px">${fromTopics ? "" : "Profile: "}${esc(S.suggestMeta.profile.summary)}</div>` : ""}
+      <div class="small" style="margin-top:6px"><a href="#" data-action="show-suggested">See them in the programme</a> · <a href="#" data-action="suggest">${fromTopics ? "edit topics" : "use my own topics"}</a></div>
     </div>`;
   }
   if (!nTalks && !nPosters) return h + `<div class="empty-plan">
       <div class="big-star">☆</div>
       <b>Your plan is empty</b>
       <p class="muted">Tap ☆ next to any talk or poster. Your picks show up here, day by day, with clashes and room changes flagged.</p>
-      <button class="btn primary" data-tab-go="programme">Browse the programme</button>
+      <div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn primary" data-tab-go="programme">Browse the programme</button>${sugIds.length ? "" : '<button class="btn" data-action="suggest">✦ Suggest talks for me</button>'}</div>
       <p class="small muted" style="margin-top:16px">Got a plan link from someone? <a href="#" data-action="import">Import it</a></p>
     </div>`;
   h += `<div class="small muted">${nTalks} talk${nTalks === 1 ? "" : "s"}${nPosters ? ` · ${nPosters} poster${nPosters === 1 ? "" : "s"}` : ""} in your plan</div>`;
@@ -604,8 +806,9 @@ function openSheet(html) {
   sh.hidden = false; $("#sheet-backdrop").hidden = false;
   sh.scrollTop = 0;
   document.body.style.overflow = "hidden";
+  S.sheetKind = "other";
 }
-function closeSheet() { $("#sheet").hidden = true; $("#sheet-backdrop").hidden = true; document.body.style.overflow = ""; }
+function closeSheet() { $("#sheet").hidden = true; $("#sheet-backdrop").hidden = true; document.body.style.overflow = ""; S.sheetKind = null; S.backToSuggest = false; }
 
 function openTalk(id) {
   const t = S.byId.get(id);
@@ -613,7 +816,8 @@ function openTalk(id) {
   const isPoster = /^P\d/.test(id);
   const ab = S.abstracts[id];
   const sg = S.suggestions[id];
-  let h = `<div class="small muted">${isPoster ? `Poster ${esc(id)} · Poster session ${t.session}` : `${esc(t.session_code)} · ${esc(TYPE_LABEL[t.session_type] || "")}`}</div>
+  if (S.sheetKind === "suggest") S.backToSuggest = true;
+  let h = `${S.backToSuggest ? '<a href="#" class="small back-link" data-action="suggest-back">‹ Suggestions</a>' : ""}<div class="small muted">${isPoster ? `Poster ${esc(id)} · Poster session ${t.session}` : `${esc(t.session_code)} · ${esc(TYPE_LABEL[t.session_type] || "")}`}</div>
     <h2>${esc(t.title)}</h2>
     <div style="color:var(--accent);font-weight:700">${esc(t.presenter)}</div>
     ${ab?.affiliation ? `<div class="small muted">${esc(ab.affiliation)}</div>` : ""}
@@ -623,8 +827,12 @@ function openTalk(id) {
     <div class="row" style="margin:8px 0 12px">
       <button class="btn ${S.stars.has(id) ? "" : "primary"}" data-star="${esc(id)}">${S.stars.has(id) ? "★ In my plan — remove" : "☆ Add to my plan"}</button>
     </div>`;
-  if (sg) h += `<div class="card" style="padding:10px 12px;border-left:4px solid var(--suggest);margin-bottom:12px"><b style="color:var(--suggest)">✦ Suggested for you</b>${sg.score != null ? ` <span class="small muted">score ${esc(sg.score)}</span>` : ""}<div class="small">${esc(sg.reason)}</div></div>`;
+  if (sg) h += `<div class="card" style="padding:10px 12px;border-left:4px solid var(--suggest);margin-bottom:12px"><b style="color:var(--suggest)">✦ Suggested for you</b><div class="small">${esc(sg.reason)}</div></div>`;
   if (ab?.abstract) h += `<h3>Abstract</h3><div class="abstract">${esc(ab.abstract)}</div>`;
+  if (Object.keys(S.abstracts).length) {
+    const sim = similarTo(id, 5);
+    if (sim.length) h += `<h3>Similar talks and posters</h3><div class="card talks">${sim.map((x) => talkRow(x, { showTime: true })).join("")}</div>`;
+  }
   if (!isPoster) {
     const same = sortRooms(S.talks.filter((x) => x.id !== id && overlaps(x, t)));
     if (same.length) h += `<h3>At the same time</h3><div class="card talks">${same.map((x) => talkRow(x)).join("")}</div>`;
@@ -641,6 +849,126 @@ function openGap(day, a, b) {
   const list = sortRooms(S.talks.filter((t) => t.day === day && toMin(t.start) >= toMin(a) && toMin(t.end) <= toMin(b)));
   openSheet(`<h2>Free ${a}–${b}</h2><div class="small muted">Talks that fit in this gap</div>
     ${list.length ? `<div class="card talks" style="margin-top:8px">${list.map((t) => talkRow(t, { showTime: true })).join("")}</div>` : '<div class="empty">Nothing fits — coffee time ☕</div>'}`);
+}
+
+// ------------------------------------------------------------------ suggest talks for me
+const TOPIC_IDEAS = ["migration", "climate change", "urbanization", "bird song", "seabirds", "tracking", "genomics", "citizen science", "raptors", "island birds"];
+const OA = "https://api.openalex.org";
+
+async function openSuggest() {
+  S.seenWelcome = true;
+  S.oa.msg = ""; S.oa.results = [];
+  if (!Object.keys(S.abstracts).length) {
+    openSheet(`<h2>✦ Suggest talks for me</h2><div class="empty">Loading abstracts…</div>`);
+    await S.abstractsReady;
+  }
+  renderSuggest(true);
+}
+function renderSuggest(fresh = false) {
+  const sh = $("#sheet");
+  const y = sh.scrollTop;
+  const P = S.profile;
+  const fromElsewhere = S.suggestMeta?.source && S.suggestMeta.source !== "topics" && S.suggestMeta.count;
+  const n = now();
+  const over = (id) => { const it = S.byId.get(id); return it.day < n.date || (it.day === n.date && toMin(it.end) <= n.min); };
+  // upcoming first (the congress may be running), then by score
+  const sug = Object.entries(S.suggestions).sort((a, b) => over(a[0]) - over(b[0]) || (b[1].score ?? 0) - (a[1].score ?? 0));
+  const nT = sug.filter(([id]) => !/^P\d/.test(id)).length, nP = sug.length - nT;
+  const ideas = TOPIC_IDEAS.filter((t) => !P.topics.includes(t)).slice(0, 6);
+  let h = `<h2>✦ Suggest talks for me</h2>
+    <p class="small muted" style="margin-top:0">Add a few topics you work on. Your phone ranks all ${S.talks.length} talks and ${S.posters.length} posters by title and abstract. Matches get a ✦; nothing goes in your plan until you tap ☆.</p>
+    ${fromElsewhere ? `<div class="tip small">You have ${S.suggestMeta.count} suggestions from Claude or a shared link. Adding topics here replaces them.</div>` : ""}
+    <div class="topic-chips">${P.topics.map((t, i) => `<button class="topic-chip" data-topic-del="${i}" aria-label="Remove ${esc(t)}">${esc(t)}<span aria-hidden="true">✕</span></button>`).join("")}</div>
+    <form class="inline-form" data-form="topic"><input id="topic-in" type="text" placeholder="${P.topics.length ? "Add another topic" : "e.g. geolocators, swifts, urban noise"}" autocomplete="off" enterkeyhint="done" aria-label="Add a topic"><button class="btn primary" type="submit">Add</button></form>
+    ${P.topics.length < 3 && ideas.length ? `<div class="small muted" style="margin:8px 0 4px">Ideas</div><div class="topic-chips">${ideas.map((t) => `<button class="topic-idea" data-topic-add="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>` : ""}
+    <h3>Or start from your papers</h3>
+    ${P.author ? `<div class="small" style="margin-bottom:6px">Topics taken from <b>${esc(P.author.name)}</b>'s recent papers on OpenAlex. Remove any that don't fit. <a href="#" data-action="oa-forget">Not you?</a></div>` : ""}
+    <form class="inline-form" data-form="oa"><input id="oa-in" type="search" value="${esc(S.oa.q || "")}" placeholder="Your name or ORCID" autocomplete="name" enterkeyhint="search" aria-label="Your name or ORCID"><button class="btn" type="submit"${S.oa.busy ? " disabled" : ""}>${S.oa.busy ? "…" : "Find me"}</button></form>
+    <div class="small muted" style="margin-top:4px">Sends what you type to <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, a free index of scientific papers. Nothing else leaves your phone.</div>
+    ${S.oa.msg ? `<div class="small" style="margin-top:8px">${S.oa.msg}</div>` : ""}
+    ${S.oa.results.length ? `<div class="card oa-hits">${S.oa.results.map((r) => `<button class="oa-hit" data-oa-pick="${esc(r.id)}"><b>${esc(r.name)}</b><span class="small muted">${esc(r.hint || "no affiliation listed")} · ${r.works} papers</span></button>`).join("")}</div>` : ""}`;
+  if (P.topics.length) {
+    h += `<h3>${nT} talks · ${nP} posters suggested</h3>`;
+    h += sug.length
+      ? `<div class="card talks sug-preview">${sug.slice(0, 8).map(([id]) => talkRow(S.byId.get(id), { showTime: true, hideSession: true, reason: true })).join("")}</div>
+         <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-action="show-suggested">See all in the programme</button><button class="btn" data-action="clear-topics">Clear topics</button></div>
+         <p class="small muted">One talk per time slot, so starring them all gives you a plan without clashes.</p>`
+      : `<div class="empty">No talk mentions these topics. Try broader or different words.</div>`;
+  }
+  if (fresh || sh.hidden) openSheet(h);
+  else { sh.innerHTML = `<div class="grab"></div><button class="icon-btn close" data-action="close" aria-label="Close">✕</button>${h}`; sh.scrollTop = y; }
+  S.sheetKind = "suggest"; S.backToSuggest = false;
+}
+function addTopics(text) {
+  const have = new Set(S.profile.topics.map((t) => t.toLowerCase()));
+  const add = String(text).split(/[,;\n]/).map((t) => t.trim().replace(/\s+/g, " ")).filter((t) => t.length > 1 && !have.has(t.toLowerCase()));
+  const useless = add.filter((t) => !words(t).length);
+  S.profile.topics.push(...add.filter((t) => words(t).length));
+  applyTopics();
+  if (useless.length) toast(`"${useless[0]}" is too common a word to match on`);
+}
+
+async function oaGet(path) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(`${OA}${path}`, { signal: ctl.signal });
+    if (r.status === 429 || r.status === 402) throw new Error("limit");
+    if (!r.ok) throw new Error(`status ${r.status}`);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+const oaShort = (id) => String(id).replace("https://openalex.org/", "");
+const oaErr = (e) => (e.message === "limit"
+  ? "OpenAlex's free daily limit is used up on this network (shared Wi-Fi?). Try on mobile data, or type your topics above."
+  : navigator.onLine === false ? "You're offline. Type your topics above instead." : "Couldn't reach OpenAlex. Try again, or type your topics above.");
+
+/** Free calls only: name autocomplete, or one author record for an ORCID. */
+async function oaSearch(q) {
+  q = q.trim();
+  if (q.length < 3) return;
+  S.oa = { busy: true, msg: "Searching…", results: [], q };
+  renderSuggest();
+  try {
+    const orcid = q.match(/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])/i);
+    if (orcid) {
+      const a = await oaGet(`/authors/orcid:${orcid[1].toUpperCase()}`);
+      S.oa.results = [{ id: oaShort(a.id), name: a.display_name, hint: a.last_known_institutions?.[0]?.display_name || "", works: a.works_count }];
+    } else {
+      const j = await oaGet(`/autocomplete/authors?q=${encodeURIComponent(q)}`);
+      S.oa.results = (j.results || []).slice(0, 6).map((r) => ({ id: oaShort(r.id), name: r.display_name, hint: r.hint, works: r.works_count }));
+    }
+    S.oa.msg = S.oa.results.length ? "Which one is you?" : "No match on OpenAlex. Try another spelling, your ORCID, or type your topics above.";
+  } catch (e) {
+    S.oa.msg = e.message === "status 404" ? "No OpenAlex profile for this ORCID." : oaErr(e);
+  }
+  S.oa.busy = false;
+  renderSuggest();
+}
+/** Your 50 latest papers (1 OpenAlex credit); falls back to the free author record's topics. */
+async function oaPick(id) {
+  const hit = S.oa.results.find((r) => r.id === id);
+  S.oa = { ...S.oa, busy: true, msg: "Reading your recent papers…", results: [] };
+  renderSuggest();
+  let texts = [], from = "recent papers";
+  try {
+    const j = await oaGet(`/works?filter=author.id:${encodeURIComponent(id)}&sort=publication_date:desc&per-page=50&select=title,keywords`);
+    (j.results || []).forEach((w) => { texts.push([w.title || "", 1]); (w.keywords || []).forEach((k) => texts.push([k.display_name, 1.5])); });
+  } catch (e) {
+    try {
+      const a = await oaGet(`/authors/${encodeURIComponent(id)}`);
+      (a.topics || []).forEach((t) => texts.push([t.display_name, Math.min(5, t.count || 1)]));
+      from = "research topics";
+    } catch (e2) { S.oa = { busy: false, msg: oaErr(e2), results: [] }; renderSuggest(); return; }
+  }
+  const found = topicsFromTexts(texts);
+  const have = new Set(S.profile.topics.map((t) => t.toLowerCase()));
+  const add = found.filter((t) => !have.has(t.toLowerCase()));
+  S.profile.topics.push(...add);
+  S.profile.author = { id, name: hit?.name || id };
+  applyTopics();
+  S.oa = { busy: false, results: [], msg: add.length ? `Added ${add.length} topics from your ${from}. Tap ✕ on any that don't fit.` : `Found no topic in your ${from} that the programme talks about. Type a few topics above.` };
+  renderSuggest();
 }
 
 function openSettings() {
@@ -765,10 +1093,13 @@ function tick() {
 
 function bind() {
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-room],[data-star],[data-open],[data-tab],[data-tab-go],[data-day],[data-layout],[data-filter],[data-action],[data-psession],[data-star-session],[data-gap],[data-theme-set],[data-choose]");
+    const el = ev.target.closest("[data-room],[data-star],[data-open],[data-tab],[data-tab-go],[data-day],[data-layout],[data-filter],[data-action],[data-psession],[data-star-session],[data-gap],[data-theme-set],[data-choose],[data-topic-del],[data-topic-add],[data-oa-pick]");
     if (!el) return;
     const d = el.dataset;
     if (d.room) { ev.preventDefault(); ev.stopPropagation(); openMap(d.room); return; }
+    if (d.topicDel) { S.profile.topics.splice(Number(d.topicDel), 1); if (!S.profile.topics.length) S.profile.author = null; applyTopics(); renderSuggest(); render(); return; }
+    if (d.topicAdd) { addTopics(d.topicAdd); renderSuggest(); render(); return; }
+    if (d.oaPick) { oaPick(d.oaPick).then(render); return; }
     if (d.choose) { choose(d.choose); render(); return; }
     if (d.star) {
       ev.stopPropagation();
@@ -804,9 +1135,13 @@ function bind() {
       case "ics": doIcs(); break;
       case "import": openImport(); break;
       case "import-link": { const v = $("#imp-link").value; const m = v.match(/picks=([^&]+)/); const n = m ? importTokens(decodeURIComponent(m[1])) : 0; toast(`Imported ${n} picks`); closeSheet(); render(); break; }
-      case "clear-suggestions": S.suggestions = {}; S.suggestMeta = null; save(); closeSheet(); render(); break;
+      case "clear-suggestions": S.suggestions = {}; S.suggestMeta = null; S.profile = { topics: [], author: null }; save(); closeSheet(); render(); break;
       case "star-suggested": Object.keys(S.suggestions).forEach((id) => S.stars.add(id)); save(); render(); toast("Suggestions starred"); break;
-      case "show-suggested": ev.preventDefault(); S.onlySuggested = true; S.query = ""; setTab("programme"); break;
+      case "show-suggested": ev.preventDefault(); closeSheet(); S.onlySuggested = true; S.query = ""; setTab("programme"); break;
+      case "suggest": ev.preventDefault(); openSuggest(); break;
+      case "suggest-back": ev.preventDefault(); renderSuggest(true); break;
+      case "clear-topics": S.profile = { topics: [], author: null }; applyTopics(); renderSuggest(); render(); break;
+      case "oa-forget": ev.preventDefault(); S.profile.author = null; save(); renderSuggest(); break;
       case "clear": if (confirm("Remove all stars?")) { S.stars.clear(); S.chosen = {}; save(); render(); } break;
       case "install": S.installEvt?.prompt(); break;
     }
@@ -824,6 +1159,18 @@ function bind() {
       bind._q = setTimeout(() => { render(); const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 180);
     }
     if (e.target.id === "sim") { S.simTime = e.target.value; save(); tick(); render(); }
+  });
+  document.addEventListener("submit", (e) => {
+    const f = e.target.dataset?.form;
+    if (!f) return;
+    e.preventDefault();
+    if (f === "topic") {
+      const v = $("#topic-in").value;
+      if (!v.trim()) return;
+      addTopics(v); renderSuggest(); render();
+      $("#topic-in")?.focus();
+    }
+    if (f === "oa") oaSearch($("#oa-in").value);
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "imp-file" && e.target.files[0]) {
