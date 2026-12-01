@@ -25,7 +25,7 @@ const S = {
   data: null, talks: [], byId: new Map(), events: [], posters: [], sessions: [], days: [],
   abstracts: {}, suggestions: {}, suggestMeta: null,
   tab: "now", day: null, layout: "time", query: "", onlyStarred: false, onlySuggested: false, posterSession: 1,
-  stars: new Set(), chosen: {}, simTime: "", theme: "auto",
+  stars: new Set(), chosen: {}, simTime: "", theme: "auto", seenWelcome: false,
 };
 
 function load() {
@@ -36,13 +36,14 @@ function load() {
     S.layout = raw.layout || "time";
     S.simTime = raw.simTime || "";
     S.theme = raw.theme || "auto";
+    S.seenWelcome = !!raw.seenWelcome;
     if (raw.suggestions) { S.suggestions = raw.suggestions; S.suggestMeta = raw.suggestMeta || null; }
   } catch (e) { /* private mode etc. */ }
 }
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      stars: [...S.stars], chosen: S.chosen, layout: S.layout, simTime: S.simTime, theme: S.theme,
+      stars: [...S.stars], chosen: S.chosen, layout: S.layout, simTime: S.simTime, theme: S.theme, seenWelcome: S.seenWelcome,
       suggestions: S.suggestMeta?.imported ? S.suggestions : undefined, suggestMeta: S.suggestMeta?.imported ? S.suggestMeta : undefined,
     }));
   } catch (e) { /* ignore */ }
@@ -107,6 +108,7 @@ function setSuggestions(j, imported) {
 
 // ------------------------------------------------------------------ picks / conflicts
 function toggleStar(id) {
+  S.seenWelcome = true;
   if (S.stars.has(id)) { S.stars.delete(id); delete S.chosen[id]; }
   else S.stars.add(id);
   save();
@@ -206,7 +208,10 @@ function render() {
 
 function renderDaybar() {
   const n = now();
-  $("#daybar").innerHTML = S.days.map((d) => `<button class="day-chip" data-day="${d}" aria-pressed="${d === S.day}"><b>${DAY_LABEL[d]}</b>${d === n.date ? '<span class="dot" aria-label="today"></span>' : ""}</button>`).join("");
+  $("#daybar").innerHTML = S.days.map((d) => {
+    const [wd, num] = DAY_LABEL[d].split(" ");
+    return `<button class="day-chip" data-day="${d}" aria-pressed="${d === S.day}" aria-label="${DAY_LONG[d]}"><span class="wd">${wd}${d === n.date ? '<span class="dot" aria-label="today"></span>' : ""}</span><b>${num}</b></button>`;
+  }).join("");
 }
 
 // ---------- NOW
@@ -220,7 +225,7 @@ function viewNow() {
       <div class="label">${upcoming ? "Before the congress" : "Congress is over"}</div>
       <div class="big">${upcoming ? "IOC 2026 starts Monday 30 Nov" : "Thanks for coming to Mérida!"}</div>
       <div class="muted">${upcoming ? "Star talks in <b>Programme</b>; this screen turns into a live guide during the congress." : "Your plan is still in <b>My plan</b>."}</div>
-      <div class="row" style="margin-top:10px"><button class="btn" data-tab-go="programme">Browse programme</button><button class="btn" data-action="settings">Simulate a time</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" data-tab-go="programme">Browse programme</button><button class="btn" data-action="settings">Preview a time</button></div>
     </div>`;
   }
   const talksToday = S.talks.filter((t) => t.day === day);
@@ -235,7 +240,9 @@ function viewNow() {
   const primaries = groups.map((g) => g.primary);
   const livePick = primaries.find((t) => isLive(t, n));
   const nextPick = primaries.find((t) => toMin(t.start) > n.min);
-  let h = "";
+  let h = welcomeCard();
+  const eventFirst = nextEvent && (nextStart == null || toMin(nextEvent.start) < nextStart);
+  const heroIsNext = !livePick && !liveEvents.length && !livePosters.length && !liveTalks.length && eventFirst;
 
   h += `<div class="card now-hero">
     <div class="label">${DAY_LONG[day]} · ${fmtMin(n.min)}${n.simulated ? " (simulated)" : ""}</div>`;
@@ -263,21 +270,20 @@ function viewNow() {
   if (livePick) h += `<h3>Now</h3>${pickCard(livePick, n)}`;
   if (nextPick) {
     const mins = toMin(nextPick.start) - n.min;
-    h += `<h3>Next for you · in ${mins} min</h3>`;
+    h += `<h3>Next for you · in ${mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`}</h3>`;
     const from = livePick?.room;
     if (from && from !== nextPick.room) h += `<div class="move">↪ Move ${roomChip(from)} → ${roomChip(nextPick.room)} at ${livePick.end}</div>`;
     h += pickCard(nextPick, n);
     const g = groups.find((x) => x.primary === nextPick);
     if (g?.conflict) h += `<div class="small muted" style="margin:-2px 0 8px 4px">Backup: ${g.items.filter((x) => x !== nextPick).map((x) => `${roomChip(x.room)} ${esc(x.presenter)}`).join(", ")}</div>`;
-  } else if (!livePick && !S.stars.size) {
-    h += `<div class="card" style="padding:12px 14px;margin:8px 0"><b>Tip:</b> star talks in <a href="#" data-tab-go="programme">Programme</a> and this screen tells you which room to be in.</div>`;
+  } else if (!livePick && !S.stars.size && S.seenWelcome) {
+    h += `<div class="tip">☆ Star talks in <a href="#" data-tab-go="programme">Programme</a> and this screen will tell you which room to go to.</div>`;
   }
 
   // alternatives
-  const eventFirst = nextEvent && (nextStart == null || toMin(nextEvent.start) < nextStart);
-  if (eventFirst) h += `<h3>Coming up</h3>${eventCard(nextEvent)}`;
+  if (eventFirst && !heroIsNext) h += `<h3>Coming up</h3>${eventCard(nextEvent)}`;
   if (liveTalks.length) {
-    h += `<h3>Running now in all rooms</h3><div class="card talks alt-list">${sortRooms(liveTalks).map((t) => talkRow(t)).join("")}</div>`;
+    h += `<h3>${livePick ? "Also on now" : "On now"}</h3><div class="card talks alt-list">${sortRooms(liveTalks).map((t) => talkRow(t)).join("")}</div>`;
   }
   if (nextTalks.length) {
     h += `<h3>Starting at ${fmtMin(nextStart)}</h3><div class="card talks alt-list">${sortRooms(nextTalks).map((t) => talkRow(t)).join("")}</div>`;
@@ -286,6 +292,18 @@ function viewNow() {
   const later = primaries.filter((t) => toMin(t.start) > n.min && t !== nextPick);
   if (later.length) h += `<h3>Later today in your plan</h3><div class="card talks">${later.map((t) => talkRow(t, { showTime: true })).join("")}</div>`;
   return h;
+}
+function welcomeCard() {
+  if (S.seenWelcome) return "";
+  return `<div class="card welcome">
+    <div class="welcome-title">Welcome to the IOC 2026 planner</div>
+    <ol>
+      <li><b>Tap ☆</b> on the talks you'd like to see.</li>
+      <li>During the congress, this screen tells you <b>which room to go to</b> and what else is on.</li>
+      <li>Add it to your home screen: it works <b>offline</b>.</li>
+    </ol>
+    <div class="row"><button class="btn primary" data-action="welcome-browse">Browse the programme</button><button class="btn" data-action="welcome-dismiss">Got it</button></div>
+  </div>`;
 }
 function pickCard(t, n) {
   return `<div class="card pick-card" style="--rc:${roomVar(t.room)}" data-open="${esc(t.id)}">
@@ -303,13 +321,9 @@ function sortRooms(list) {
 // ---------- PROGRAMME
 function toolbar() {
   return `<div class="toolbar">
-    <label class="search">${SEARCH_SVG}<input id="q" type="search" placeholder="Search talks, people, sessions…" value="${esc(S.query)}" autocomplete="off"></label>
-    <button class="filter-chip" data-filter="starred" aria-pressed="${S.onlyStarred}">★ Starred</button>
+    <label class="search">${SEARCH_SVG}<input id="q" type="search" placeholder="Search talks or speakers" value="${esc(S.query)}" autocomplete="off" aria-label="Search talks or speakers"></label>
     ${Object.keys(S.suggestions).length ? `<button class="filter-chip" data-filter="suggested" aria-pressed="${S.onlySuggested}">✦ Suggested</button>` : ""}
-  </div>
-  <div class="toolbar"><div class="seg" role="group" aria-label="Layout">
-    ${[["time", "By time"], ["grid", "Grid"], ["sessions", "Sessions"]].map(([k, l]) => `<button data-layout="${k}" aria-pressed="${S.layout === k}">${l}</button>`).join("")}
-  </div></div>`;
+  </div>`;
 }
 function viewProgramme() {
   let h = toolbar();
@@ -353,13 +367,13 @@ function viewByTime(day) {
       // sessions running in this block
       const ses = S.sessions.filter((s) => s.day === day && toMin(s.start) <= toMin(it.start) && toMin(it.start) < toMin(s.end));
       h += `<div class="block-head"><span class="t">${it.start}</span><span class="k">${esc(block)}</span></div>`;
-      if (ses.length) h += `<div class="card" style="padding:8px 12px;margin-bottom:8px">${sortRooms(ses).map((s) => `<div class="row small" style="padding:3px 0">${roomChip(s.room)}<span><b>${esc(s.code)}</b> ${esc(s.title)}</span></div>`).join("")}</div>`;
+      if (ses.length > 1) h += `<details class="card ses-overview"><summary>${ses.length} sessions in parallel · which room is which</summary>${sortRooms(ses).map((s) => `<div class="row small" style="padding:3px 0">${roomChip(s.room)}<span>${esc(s.title)}</span></div>`).join("")}</details>`;
       lastBlock = block;
     }
     const end = it.list.reduce((m, t) => Math.max(m, toMin(t.end)), 0);
     const live = n.date === day && toMin(it.start) <= n.min && n.min < end;
     const nStar = it.list.filter((t) => S.stars.has(t.id)).length;
-    h += `<div class="slot"${live ? ' id="live-slot"' : ""}><div class="slot-time"><b>${it.start}</b>–${fmtMin(end)}${live ? '<span class="now-tag">● now</span>' : ""}<span class="spacer"></span>${nStar > 1 ? `<span class="pill warn">${nStar} starred · pick one</span>` : nStar ? '<span class="pill star">★ 1</span>' : ""}</div>
+    h += `<div class="slot"${live ? ' id="live-slot"' : ""}><div class="slot-time"><b>${it.start}</b>–${fmtMin(end)}${live ? '<span class="now-tag">● now</span>' : ""}<span class="spacer"></span>${nStar > 1 ? `<a href="#" class="pill warn" data-tab-go="plan">${nStar} starred · choose in My plan</a>` : ""}</div>
       <div class="card talks">${it.list.map((t) => talkRow(t, { hideSession: false })).join("")}</div></div>`;
   }
   return h;
@@ -423,11 +437,7 @@ function viewSessions(day) {
 function viewPlan() {
   const nTalks = S.talks.filter((t) => S.stars.has(t.id)).length;
   const nPosters = S.posters.filter((p) => S.stars.has(p.id)).length;
-  let h = `<div class="plan-actions">
-    <button class="btn primary" data-action="share">Share link</button>
-    <button class="btn" data-action="ics">Export calendar (.ics)</button>
-    <button class="btn" data-action="import">Import</button>
-  </div>`;
+  let h = "";
   const sugIds = Object.keys(S.suggestions);
   if (sugIds.length) {
     const unstarred = sugIds.filter((id) => !S.stars.has(id));
@@ -437,8 +447,14 @@ function viewPlan() {
       <div class="small" style="margin-top:6px"><a href="#" data-action="show-suggested">See them in the programme</a></div>
     </div>`;
   }
-  if (!nTalks && !nPosters) return h + `<div class="empty">No talks starred yet.<br>Tap ☆ on any talk in <a href="#" data-tab-go="programme">Programme</a>.</div>`;
-  h += `<div class="small muted">${nTalks} talks · ${nPosters} posters starred</div>`;
+  if (!nTalks && !nPosters) return h + `<div class="empty-plan">
+      <div class="big-star">☆</div>
+      <b>Your plan is empty</b>
+      <p class="muted">Tap ☆ next to any talk or poster. Your picks show up here, day by day, with clashes and room changes flagged.</p>
+      <button class="btn primary" data-tab-go="programme">Browse the programme</button>
+      <p class="small muted" style="margin-top:16px">Got a plan link from someone? <a href="#" data-action="import">Import it</a></p>
+    </div>`;
+  h += `<div class="small muted">${nTalks} talk${nTalks === 1 ? "" : "s"}${nPosters ? ` · ${nPosters} poster${nPosters === 1 ? "" : "s"}` : ""} in your plan</div>`;
   for (const day of S.days) {
     const groups = planForDay(day);
     const evs = S.events.filter((e) => e.day === day && e.kind === "plenary");
@@ -476,7 +492,12 @@ function viewPlan() {
     }
     h += `</div>`;
   }
-  h += `<div class="plan-actions" style="margin-top:20px"><button class="btn" data-action="clear" style="color:var(--warn)">Clear all stars</button></div>`;
+  h += `<div class="plan-actions" style="margin-top:20px">
+    <button class="btn" data-action="share">Share my plan</button>
+    <button class="btn" data-action="ics">Add to calendar</button>
+    <button class="btn" data-action="import">Import</button>
+    <button class="btn" data-action="clear" style="color:var(--warn)">Clear all</button>
+  </div>`;
   return h;
 }
 
@@ -485,9 +506,9 @@ function viewPosters() {
   const sessions = [...new Set(S.posters.map((p) => p.session))].sort();
   const ev = S.events.find((e) => e.kind === "poster_session" && e.title.endsWith(String(S.posterSession)));
   let h = `<div class="toolbar">
-    <label class="search">${SEARCH_SVG}<input id="q" type="search" placeholder="Search posters…" value="${esc(S.query)}" autocomplete="off"></label>
-    <button class="filter-chip" data-filter="starred" aria-pressed="${S.onlyStarred}">★ Starred</button></div>
-    <div class="toolbar"><div class="seg">${sessions.map((s) => `<button data-psession="${s}" aria-pressed="${s === S.posterSession}">Session ${s}</button>`).join("")}</div></div>`;
+    <label class="search">${SEARCH_SVG}<input id="q" type="search" placeholder="Search posters" aria-label="Search posters" value="${esc(S.query)}" autocomplete="off"></label>
+    </div>
+    <div class="toolbar"><div class="seg">${sessions.map((s) => { const e = S.events.find((x) => x.kind === "poster_session" && x.title.endsWith(String(s))); return `<button data-psession="${s}" aria-pressed="${s === S.posterSession}">${e ? DAY_LABEL[e.day].split(" ")[0] : "Session " + s} · P${s}</button>`; }).join("")}</div></div>`;
   if (ev) h += `<div class="small muted" style="margin:4px 0 8px">${DAY_LONG[ev.day]} · ${ev.start}–${ev.end}</div>`;
   const list = S.posters.filter((p) => (S.query.trim() ? true : p.session === S.posterSession) && (!S.onlyStarred || S.stars.has(p.id)) && (!S.query.trim() || matches({ ...p, session_title: "" }, S.query)));
   if (!list.length) return h + `<div class="empty">No posters match.</div>`;
@@ -545,12 +566,16 @@ function openGap(day, a, b) {
 function openSettings() {
   const n = now();
   openSheet(`<h2>Settings</h2>
-    <div class="setting"><div><b>Simulate time</b><div class="small muted">Preview the live view at any moment (Mérida time)</div></div>
-      <input type="datetime-local" id="sim" value="${esc(S.simTime)}" min="2026-11-30T08:00" max="2026-12-05T22:00"></div>
-    <div class="setting"><div class="small muted">${S.simTime ? "Simulated" : "Real"} time: ${DAY_LONG[n.date] || n.date} ${fmtMin(n.min)}</div><button class="btn" data-action="realtime">Use real time</button></div>
-    <div class="setting"><div><b>Theme</b></div><div class="seg">${["auto", "light", "dark"].map((k) => `<button data-theme-set="${k}" aria-pressed="${S.theme === k}">${k}</button>`).join("")}</div></div>
-    <div class="setting"><div><b>Install as app</b><div class="small muted">iPhone: Share → Add to Home Screen. Android: menu → Install app. Works offline once loaded.</div></div>${S.installEvt ? '<button class="btn primary" data-action="install">Install</button>' : ""}</div>
-    <div class="setting"><div class="small muted">Data: ${esc(S.data.meta.source)} · ${S.talks.length} talks · ${S.posters.length} posters · parsed ${esc(S.data.meta.generated.slice(0, 10))}.<br>Unofficial — check the official programme for last-minute changes.</div></div>`);
+    <div class="setting"><div><b>Install as app</b><div class="small muted">iPhone: Share → Add to Home Screen. Android: ⋮ → Install app. Works offline afterwards.</div></div>${S.installEvt ? '<button class="btn primary" data-action="install">Install</button>' : ""}</div>
+    <div class="setting"><div><b>Theme</b></div><div class="seg">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([k, l]) => `<button data-theme-set="${k}" aria-pressed="${S.theme === k}">${l}</button>`).join("")}</div></div>
+    <details class="advanced"><summary>More options</summary>
+      <div class="setting"><div><b>Programme layout</b><div class="small muted">Grid and sessions views are experimental</div></div>
+        <div class="seg">${[["time", "List"], ["grid", "Grid"], ["sessions", "Sessions"]].map(([k, l]) => `<button data-layout="${k}" aria-pressed="${S.layout === k}">${l}</button>`).join("")}</div></div>
+      <div class="setting"><div><b>Preview a time</b><div class="small muted">See the Now screen as it will look at another moment (Mérida time)</div></div>
+        <input type="datetime-local" id="sim" value="${esc(S.simTime)}" min="2026-11-30T08:00" max="2026-12-05T22:00"></div>
+      ${S.simTime ? `<div class="setting"><div class="small muted">Previewing ${DAY_LONG[n.date] || n.date} ${fmtMin(n.min)}</div><button class="btn" data-action="realtime">Back to real time</button></div>` : ""}
+    </details>
+    <div class="setting"><div class="small muted">Unofficial app, built from ${esc(S.data.meta.source)} (${S.talks.length} talks, ${S.posters.length} posters). Check the official programme for last-minute changes. <a href="https://github.com/Rafnuss/iocongress2026" target="_blank" rel="noopener">Source</a></div></div>`);
 }
 
 // ------------------------------------------------------------------ share / import / ics
@@ -667,6 +692,7 @@ function bind() {
     if (d.star) {
       ev.stopPropagation();
       toggleStar(d.star);
+      toast(S.stars.has(d.star) ? "★ Added to My plan" : "Removed from My plan");
       if (!$("#sheet").hidden && el.classList.contains("btn")) openTalk(d.star);
       else if (!$("#sheet").hidden) { el.setAttribute("aria-pressed", S.stars.has(d.star)); el.innerHTML = S.stars.has(d.star) ? STAR_SVG : STAR_O_SVG; el.closest(".talk")?.classList.toggle("starred", S.stars.has(d.star)); }
       const y = window.scrollY; render(); window.scrollTo(0, y);
@@ -676,7 +702,7 @@ function bind() {
     if (d.tab) { setTab(d.tab); return; }
     if (d.tabGo) { ev.preventDefault(); closeSheet(); setTab(d.tabGo); return; }
     if (d.day) { S.day = d.day; render(); window.scrollTo(0, 0); scrollToLive(); return; }
-    if (d.layout) { S.layout = d.layout; save(); render(); return; }
+    if (d.layout) { S.layout = d.layout; save(); render(); openSettings(); $("#sheet").querySelector("details.advanced").open = true; return; }
     if (d.psession) { S.posterSession = Number(d.psession); render(); return; }
     if (d.filter) { if (d.filter === "starred") S.onlyStarred = !S.onlyStarred; else S.onlySuggested = !S.onlySuggested; render(); return; }
     if (d.themeSet) { S.theme = d.themeSet; save(); applyTheme(); openSettings(); return; }
@@ -689,6 +715,8 @@ function bind() {
     }
     switch (d.action) {
       case "close": closeSheet(); break;
+      case "welcome-browse": S.seenWelcome = true; save(); setTab("programme"); break;
+      case "welcome-dismiss": S.seenWelcome = true; save(); render(); break;
       case "settings": openSettings(); break;
       case "realtime": S.simTime = ""; save(); tick(); openSettings(); render(); break;
       case "share": doShare(); break;

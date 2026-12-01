@@ -2,7 +2,7 @@
  * Network-first with a short timeout, falling back to the cache: fresh programme
  * updates when online, instant offline use on bad conference Wi-Fi.
  */
-const VERSION = "ioc26-v2";
+const VERSION = "ioc26-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "../data/programme.json"];
 const TIMEOUT_MS = 2500;
 
