@@ -83,7 +83,8 @@ def main():
                     k: prof.get(k) for k in ("openalex_id", "orcid", "research_summary", "works_count", "h_index", "top_topics")
                     if prof.get(k) is not None
                 }
-            out[item["id"]] = entry
+            # the app only needs the abstract text; profiles stay in joined.json (for matching)
+            out[item["id"]] = {k: v for k, v in entry.items() if k != "presenter_profile"}
             rec.update(entry)
         joined.append(rec)
 
