@@ -1,5 +1,7 @@
 # IOC 2026 Planner (unofficial)
 
+**Open it: https://raphaelnussbaumer.com/iocongress2026/app/**
+
 A phone-friendly planner for the **29th International Ornithological Congress**, Mérida,
 México (30 Nov – 5 Dec 2026). Eight rooms run in parallel; this app helps you pick
 talks ahead of time and then tells you, live, which room to be in and what else is on.
