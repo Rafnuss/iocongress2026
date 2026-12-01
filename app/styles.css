@@ -270,3 +270,13 @@ a.pill { text-decoration: none; }
 .advanced { border-top: 1px solid var(--line); }
 .advanced > summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
 .advanced .setting:first-of-type { border-top: 1px solid var(--line); }
+
+/* ---------- venue map ---------- */
+.venue-map { width: 100%; max-width: 360px; display: block; margin: 10px auto 6px; }
+.venue-map text { font-family: inherit; }
+.map-lit { animation: litpulse 1.6s ease-in-out infinite; }
+@keyframes litpulse { 50% { stroke-width: 5; } }
+@media (prefers-reduced-motion: reduce) { .map-lit { animation: none; } }
+.map-notes { margin: 6px 0 8px; padding-left: 18px; font-size: 14px; }
+.map-notes li { margin: 3px 0; }
+.room[data-room] { cursor: pointer; }

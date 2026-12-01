@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <!-- Release number: bump ?v= on both lines below for every change (Cloudflare caches JS/CSS for 4 h) -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -23,9 +23,14 @@
         <div class="brand-sub" id="clock">Mérida</div>
       </div>
     </div>
+    <div class="row" style="gap:0">
+    <button class="icon-btn" id="btn-map" aria-label="Venue map">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m15 5.1-6-2.1-6 2.3v15.6l6-2.3 6 2.1 6-2.3V2.8l-6 2.3ZM10 5.2l4 1.4v12.2l-4-1.4V5.2ZM5 6.7l3-1.1v12.2l-3 1.1V6.7Zm14 10.6-3 1.1V6.2l3-1.1v12.2Z"/></svg>
+    </button>
     <button class="icon-btn" id="btn-settings" aria-label="Settings">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 4c0-.6-.1-1.2-.2-1.7l2-1.6-2-3.4-2.4.9a8 8 0 0 0-3-1.7L15 2h-4l-.4 2.5a8 8 0 0 0-3 1.7l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3.4l-2 1.6 2 3.4 2.4-.9a8 8 0 0 0 3 1.7L11 22h4l.4-2.5a8 8 0 0 0 3-1.7l2.4.9 2-3.4-2-1.6c.1-.5.2-1.1.2-1.7Z"/></svg>
     </button>
+    </div>
   </header>
 
   <nav class="daybar" id="daybar" aria-label="Day"></nav>
@@ -43,6 +48,6 @@
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

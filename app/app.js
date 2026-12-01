@@ -144,7 +144,85 @@ function updateBadge() {
 }
 
 // ------------------------------------------------------------------ rendering helpers
-const roomChip = (r, big = false) => `<span class="room${big ? " big" : ""}" style="--rc:${roomVar(r)}">${esc(r || "—")}</span>`;
+const roomChip = (r, big = false) => ROOM_INFO[r]
+  ? `<span class="room${big ? " big" : ""}" style="--rc:${roomVar(r)}" data-room="${esc(r)}" role="button" tabindex="0" aria-label="Room ${esc(r)}: show on map">${esc(r)}</span>`
+  : `<span class="room${big ? " big" : ""}" style="--rc:${roomVar(r)}">${esc(r || "—")}</span>`;
+
+// ------------------------------------------------------------------ venue map
+// From the CIC Yucatán floor plans (yucatancenter.com, 2020) + on-site notes:
+// north is to the right on the official plans; session rooms are on the upper
+// floor ("Planta Alta"). A halves face the east-side foyer (escalators), B halves
+// are the west/back half. Plenary = Salón 22+23 (south wing).
+const ROOM_INFO = {
+  "22-23": { wing: "South wing", where: "plenary hall, middle of the wing (Salón 22 + 23)", cells: ["22-23"] },
+  "21A": { wing: "South wing", where: "south end, foyer side", cells: ["21A"] },
+  "21B": { wing: "South wing", where: "south end, back half (behind 21A)", cells: ["21B"] },
+  "25": { wing: "North wing", where: "first room north of the lifts", cells: ["25A", "25B"] },
+  "25A": { wing: "North wing", where: "first room north of the lifts, foyer side", cells: ["25A"] },
+  "25B": { wing: "North wing", where: "first room north of the lifts, back half", cells: ["25B"] },
+  "26A": { wing: "North wing", where: "second room north of the lifts, foyer side", cells: ["26A"] },
+  "26B": { wing: "North wing", where: "second room north of the lifts, back half", cells: ["26B"] },
+  "27A": { wing: "North wing", where: "third room north of the lifts, foyer side", cells: ["27A"] },
+};
+const roomWhere = (r) => (ROOM_INFO[r] ? `Upper floor · ${ROOM_INFO[r].wing} · ${ROOM_INFO[r].where}` : "");
+
+/** North-up schematic of the upper floor; `hl` = room code to highlight. */
+function venueMap(hl) {
+  const on = new Set(ROOM_INFO[hl]?.cells || []);
+  const XB = 34, XA = 114, W = 80, XF = 194, FW = 50, RH = 36;
+  const used = (id) => Object.values(ROOM_INFO).some((r) => r.cells.includes(id));
+  const roomOf = (id) => Object.keys(ROOM_INFO).find((k) => ROOM_INFO[k].cells.length === 1 && ROOM_INFO[k].cells[0] === id) || (id.startsWith("25") ? "25" : id);
+  const cell = (id, x, y, w, h, label) => {
+    const lit = on.has(id);
+    const isUsed = used(id);
+    const code = roomOf(id);
+    const fill = lit ? roomVar(hl) : isUsed ? "var(--surface)" : "var(--surface-2)";
+    const tc = lit ? "#fff" : isUsed ? "var(--text)" : "var(--muted)";
+    return `<g ${isUsed ? `data-room="${code}" style="cursor:pointer"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${lit ? roomVar(hl) : "var(--line)"}" stroke-width="${lit ? 2.5 : 1}"${lit ? ' class="map-lit"' : ""}/>
+      <text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="${lit ? 13 : 11}" font-weight="${lit || isUsed ? 700 : 400}" fill="${tc}">${label}</text></g>`;
+  };
+  const row = (n, y, unusedB = false) => cell(`${n}B`, XB, y, W, RH, unusedB ? `${n}B` : `${n}B`) + cell(`${n}A`, XA, y, W, RH, `${n}A`);
+  let g = "";
+  // terraces
+  g += `<rect x="${XB}" y="8" width="${2 * W}" height="24" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${XB + W}" y="24" text-anchor="middle" font-size="10" fill="var(--muted)">Terraza 2</text>`;
+  // north wing (north end at top): 28, 27, 26, 25
+  g += cell("28", XB, 40, 2 * W, RH, "28");
+  g += row(27, 76) + row(26, 112) + row(25, 148);
+  // core
+  g += `<rect x="${XB}" y="184" width="${2 * W}" height="72" rx="3" fill="var(--surface-2)" stroke="var(--line)"/><text x="${XB + W}" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">CIC offices</text><text x="${XB + W}" y="230" text-anchor="middle" font-size="10" fill="var(--muted)">business centre</text>`;
+  g += `<rect x="${XF - 16}" y="206" width="14" height="28" rx="2" fill="var(--muted)" opacity=".55"/><text x="${XF - 9}" y="246" text-anchor="middle" font-size="8" fill="var(--muted)">lifts</text>`;
+  // south wing: 24, 22-23 (one room for the congress), 21
+  g += cell("24", XB, 256, 2 * W, RH, "24");
+  g += cell("22-23", XB, 292, 2 * W, 2 * RH, "22-23 · Plenary");
+  g += row(21, 364);
+  g += `<rect x="${XB}" y="408" width="${2 * W}" height="24" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${XB + W}" y="424" text-anchor="middle" font-size="10" fill="var(--muted)">Terraza 1</text>`;
+  // foyer (east) with registration (north of the lifts) and escalators
+  g += `<rect x="${XF + 4}" y="40" width="${FW}" height="360" rx="4" fill="var(--accent-soft)" opacity=".6"/>`;
+  g += `<rect x="${XF + 8}" y="96" width="${FW - 8}" height="96" rx="4" fill="var(--accent)" opacity=".9"/><text transform="translate(${XF + 4 + FW / 2 + 4} 144) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">Registration</text>`;
+  g += `<text transform="translate(${XF + 4 + FW / 2 + 4} 330) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--muted)">Foyer</text>`;
+  g += `<g opacity=".8">${[0, 1, 2, 3].map((i) => `<rect x="${XF + FW + 8}" y="${200 + i * 11}" width="16" height="8" rx="1.5" fill="none" stroke="var(--muted)"/>`).join("")}<text x="${XF + FW + 16}" y="252" text-anchor="middle" font-size="8" fill="var(--muted)">escal.</text></g>`;
+  // wing labels + compass
+  g += `<text transform="translate(16 112) rotate(-90)" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">NORTH WING</text>`;
+  g += `<text transform="translate(16 328) rotate(-90)" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">SOUTH WING</text>`;
+  g += `<g transform="translate(283 22)"><path d="M0 -12 L6 6 L0 2 L-6 6 Z" fill="var(--text)"/><text y="20" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">N</text></g>`;
+  g += `<text x="${XB + W / 2}" y="448" text-anchor="middle" font-size="9" fill="var(--muted)">B · back (west)</text><text x="${XA + W / 2}" y="448" text-anchor="middle" font-size="9" fill="var(--muted)">A · foyer side</text>`;
+  return `<svg class="venue-map" viewBox="0 0 300 456" role="img" aria-label="Upper floor map${hl ? `, room ${esc(hl)} highlighted` : ""}">${g}</svg>`;
+}
+
+function openMap(room) {
+  const rooms = Object.keys(ROOM_INFO).filter((r) => r !== "25");
+  const info = ROOM_INFO[room];
+  openSheet(`${room ? `<div class="small muted">Room</div><h2 style="display:flex;align-items:center;gap:8px">${roomChip(room, true)}</h2><div style="font-weight:600">${esc(roomWhere(room))}</div>` : `<h2>Venue map</h2><div class="muted">Upper floor · all session rooms</div>`}
+    ${venueMap(room)}
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin:4px 0 10px">${rooms.map((r) => roomChip(r)).join("")}</div>
+    <ul class="map-notes">
+      <li>All talks are on the <b>upper floor</b>: take the escalators or lifts from the entrance.</li>
+      <li><b>A</b> rooms open onto the foyer; <b>B</b> is the back half of the same room.</li>
+      <li>Registration is in the foyer, north of the lifts. The plenary hall is <b>22-23</b>, south wing.</li>
+      <li>Poster area: not confirmed yet, follow the signs.</li>
+    </ul>
+    <p class="small muted">Schematic, not to scale. Based on the <a href="https://www.yucatancenter.com/plantaalta" target="_blank" rel="noopener">official CIC floor plans</a>.</p>`);
+}
 function hl(text) {
   const q = S.query.trim();
   if (!q) return esc(text);
@@ -250,6 +328,7 @@ function viewNow() {
   if (livePick) {
     const pct = Math.round(((n.min - toMin(livePick.start)) / (toMin(livePick.end) - toMin(livePick.start))) * 100);
     h += `<div class="big">You should be in ${roomChip(livePick.room, true)}</div>
+      <div class="small" style="margin:-2px 0 4px">${esc(roomWhere(livePick.room))}</div>
       <div class="muted small">until ${livePick.end}</div><div class="progress"><i style="width:${pct}%"></i></div>`;
   } else if (liveEvents.length) {
     const e = liveEvents[0];
@@ -540,7 +619,7 @@ function openTalk(id) {
     ${ab?.affiliation ? `<div class="small muted">${esc(ab.affiliation)}</div>` : ""}
     ${t.coauthors ? `<div class="small muted" style="margin-top:2px">with ${esc(t.coauthors)}</div>` : ""}
     <dl class="kv"><dt>When</dt><dd>${DAY_LONG[t.day]} · ${t.start}–${t.end}</dd>
-    ${isPoster ? "" : `<dt>Where</dt><dd>${roomChip(t.room)} Room ${esc(t.room)}</dd><dt>Session</dt><dd>${esc(t.session_title)}</dd>`}</dl>
+    ${isPoster ? "" : `<dt>Where</dt><dd>${roomChip(t.room)} Room ${esc(t.room)}${ROOM_INFO[t.room] ? `<div class="small muted">${esc(roomWhere(t.room))} · <a href="#" data-room="${esc(t.room)}">map</a></div>` : ""}</dd><dt>Session</dt><dd>${esc(t.session_title)}</dd>`}</dl>
     <div class="row" style="margin:8px 0 12px">
       <button class="btn ${S.stars.has(id) ? "" : "primary"}" data-star="${esc(id)}">${S.stars.has(id) ? "★ In my plan — remove" : "☆ Add to my plan"}</button>
     </div>`;
@@ -686,9 +765,10 @@ function tick() {
 
 function bind() {
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-star],[data-open],[data-tab],[data-tab-go],[data-day],[data-layout],[data-filter],[data-action],[data-psession],[data-star-session],[data-gap],[data-theme-set],[data-choose]");
+    const el = ev.target.closest("[data-room],[data-star],[data-open],[data-tab],[data-tab-go],[data-day],[data-layout],[data-filter],[data-action],[data-psession],[data-star-session],[data-gap],[data-theme-set],[data-choose]");
     if (!el) return;
     const d = el.dataset;
+    if (d.room) { ev.preventDefault(); ev.stopPropagation(); openMap(d.room); return; }
     if (d.choose) { choose(d.choose); render(); return; }
     if (d.star) {
       ev.stopPropagation();
@@ -732,6 +812,8 @@ function bind() {
     }
   });
   $("#btn-settings").addEventListener("click", openSettings);
+  $("#btn-map").addEventListener("click", () => openMap(null));
+  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.room) { e.preventDefault(); openMap(e.target.dataset.room); } });
   $("#sheet-backdrop").addEventListener("click", closeSheet);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
   document.addEventListener("input", (e) => {
