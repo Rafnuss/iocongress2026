@@ -191,6 +191,12 @@ def name_score(presenter: str, candidate: str) -> float:
     # "Arturo Peralta Jiménez" is not "Arturo Jiménez-Sánchez"
     if c[-1] not in set(p):
         return 0.0
+    # both names carry spelled-out middle names and none agree: different people
+    # ("Diana Flora Padron Novoa" vs "Diana Milena Torres Novoa")
+    pm = {t for t in p[1:-1] if len(t) > 1}
+    cm = {t for t in c[1:-1] if len(t) > 1}
+    if pm and cm and not (pm & cm):
+        return 0.0
     surnames = {p[-1]}
     if len(p) >= 3 and len(p[-2]) > 1:
         surnames.add(p[-2])        # Spanish double surname / middle names
@@ -234,9 +240,17 @@ def inst_tokens(s: str) -> set[str]:
 
 # --------------------------------------------------------------------------- vocabularies for summaries
 
-BIO_FIELDS = {"Agricultural and Biological Sciences", "Environmental Science",
-              "Biochemistry, Genetics and Molecular Biology", "Immunology and Microbiology", "Neuroscience",
-              "Veterinary", "Earth and Planetary Sciences"}
+# OpenAlex topic subfields of organismal biology (whole-field matching let e.g. DNA nanotechnology count
+# as "biology"); measured on the matched presenters these cover >90% of their topic counts
+ORG_SUBFIELDS = {"Ecology", "Ecology, Evolution, Behavior and Systematics", "Genetics", "Ecological Modeling",
+                 "Paleontology", "Parasitology", "Insect Science", "Nature and Landscape Conservation",
+                 "Endocrine and Autonomic Systems", "Anatomy", "Global and Planetary Change", "Physiology",
+                 "Physiology (medical)", "Animal Science and Zoology", "Behavioral Neuroscience",
+                 "Cognitive Neuroscience", "Sensory Systems", "Experimental and Cognitive Psychology",
+                 "Developmental Biology", "Virology", "Plant Science", "Aquatic Science", "Oceanography",
+                 "Management, Monitoring, Policy and Law", "Small Animals", "Food Animals", "Forestry",
+                 "Agronomy and Crop Science", "Soil Science", "Health, Toxicology and Mutagenesis",
+                 "Infectious Diseases", "Immunology", "Evolutionary Biology", "Zoology"}
 AVIAN_RE = re.compile(r"avian|bird|ornith|seabird|songbird|raptor|parrot|owl|penguin|passerine|waterfowl|"
                       r"shorebird|hummingbird|poultry", re.I)
 
@@ -354,12 +368,22 @@ def human_list(items: list[str]) -> str:
 # --------------------------------------------------------------------------- matching
 
 def level(s: dict) -> int:
-    """3 high, 2 medium (if unambiguous), 1 low, 0 none -- from the evidence of one candidate."""
-    bioish = s["bio_share"] >= 0.4 or s["bird_share"] >= 0.05
-    if s["inst_score"] >= 0.7 and (bioish or s["works_count"] <= 3):
+    """3 high, 2 medium (if unambiguous), 1 low, 0 none -- from the evidence of one candidate.
+
+    inst >= 0.85 is a ROR match (strong); 0.7-0.8 is a match on institution-name words (weaker:
+    "Jiangsu University" vs a Jiangsu institute), so it needs bird topics for "high".
+    """
+    bio, bird, inst = s["bio_share"], s["bird_share"], s["inst_score"]
+    bioish = bio >= 0.4 or bird >= 0.05
+    if s["name_score"] == 0.85 and bird < 0.05:
+        return 1 if bioish else 0          # swapped name order ("Yan Hao"/"Hao Yan") needs bird topics
+    ror = inst >= 0.85
+    if (ror and (bioish or s["works_count"] <= 3)) or (inst >= 0.7 and bird > 0 and bioish):
         return 3
-    if (s["inst_score"] >= 0.7 and (s["bio_share"] >= 0.2 or s["bird_share"] > 0)) \
-            or (bioish and s["bird_share"] >= 0.1):
+    if (ror and (bio >= 0.2 or bird > 0)) or (inst >= 0.7 and bio >= 0.4) or (bioish and bird >= 0.1):
+        return 2
+    # rare name (<= 2 compatible OpenAlex profiles) at the right institution, outside bird topics
+    if ror and s["name_score"] >= 0.9 and s.get("n_named", 99) <= 2:
         return 2
     if bioish:
         return 1
@@ -496,7 +520,8 @@ class Matcher:
                 inst_score, inst_note = 0.2, "same country only"
         topics = rec.get("topics") or []
         tot = sum(t.get("count", 0) for t in topics) or 1
-        bio = sum(t.get("count", 0) for t in topics if (t.get("field") or {}).get("display_name") in BIO_FIELDS) / tot
+        bio = sum(t.get("count", 0) for t in topics
+                  if (t.get("subfield") or {}).get("display_name") in ORG_SUBFIELDS) / tot
         bird = sum(t.get("count", 0) for t in topics if AVIAN_RE.search(t.get("display_name", ""))) / tot
         return {"id": rec["id"].rsplit("/", 1)[-1], "name": rec.get("display_name"), "name_score": ns,
                 "inst_score": inst_score, "inst_note": inst_note, "bio_share": round(bio, 2),
@@ -527,6 +552,8 @@ class Matcher:
             except BudgetExhausted:
                 pass
         scored = [s for s in scored if s["name_score"] >= 0.75]
+        for s in scored:
+            s["n_named"] = len(scored)
         if not scored:
             hint = f"; autocomplete returned {len(cands)} other name(s)" if cands else ""
             return None, "none", "no OpenAlex author with a matching name" + hint, []
@@ -536,7 +563,8 @@ class Matcher:
         best_level = max(s["level"] for s in scored)
         top = [s for s in scored if s["level"] == best_level]
         # several profiles at the same level: same person split across profiles, or homonyms.
-        top.sort(key=lambda s: (s["inst_score"], s["bird_share"] + s["bio_share"], s["works_count"]), reverse=True)
+        top.sort(key=lambda s: (s["inst_score"] >= 0.85, s["inst_score"] >= 0.7, s["bird_share"] > 0,
+                                s["works_count"]), reverse=True)
         chosen = top[0]
         others = [s for s in scored if s is not chosen]
 

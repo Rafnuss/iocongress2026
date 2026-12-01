@@ -589,7 +589,36 @@
    "Emily DuVal",
    "Daniel Gutiérrez-Carrillo",
    "Brett Sandercock"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5012954628",
+   "orcid": "0000-0002-8227-7200",
+   "research_summary": "Emily DuVal (Florida State University) publishes mainly on animal behavior and reproduction, avian ecology and behavior and animal vocal communication and behavior (76 publications since 1996, h-index 20). Approach: nest/breeding studies, experiments/behaviour and genomics/genetics; focal taxa: songbirds/passerines; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “A demographic perspective on the selective forces underlying manakin cooperative courtship”.",
+   "works_count": 76,
+   "h_index": 20,
+   "top_topics": [
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 66
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 44
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 21
+    },
+    {
+     "name": "Evolutionary Psychology and Human Behavior",
+     "count": 16
+    },
+    {
+     "name": "Evolutionary Game Theory and Cooperation",
+     "count": 13
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1030_26A",
@@ -1246,7 +1275,36 @@
    "Robert Thomson",
    "Timothy Khan Aikins",
    "Michael Cramer"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5012398134",
+   "orcid": "0000-0002-6958-1259",
+   "research_summary": "Robert Thomson (University of Turku; University of Cape Town; FitzPatrick Institute of African Ornithology) publishes mainly on avian ecology and behavior, animal behavior and reproduction and wildlife ecology and conservation (139 publications since 2003, h-index 32). Approach: nest/breeding studies, experiments/behaviour and disease/parasitology; focal taxa: songbirds/passerines, raptors and cuckoos/brood parasites; regions: Africa; orientation: a mix of fundamental and applied questions. At IOC 2026: “Ecosystem engineering by Sociable Weavers: costs and benefits for host trees of colonial nests”.",
+   "works_count": 139,
+   "h_index": 32,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 122
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 90
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 40
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 32
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 23
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1130_25B",
@@ -1945,7 +2003,36 @@
   "authors": [
    "Leonardo Lopes",
    "Robson Silva e Silva"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5004386944",
+   "orcid": "0000-0003-4014-9128",
+   "research_summary": "Leonardo Lopes (Universidade Federal de Viçosa) publishes mainly on avian ecology and behavior, animal behavior and reproduction and animal vocal communication and behavior (240 publications since 2005, h-index 22). Approach: morphology/museum collections, nest/breeding studies and stable isotopes/diet; focal taxa: songbirds/passerines, hummingbirds and corvids; regions: Brazil and Neotropics; orientation: mainly applied (conservation/management). At IOC 2026: “Landscape amnesia: museum bird collections unearth a lost avifauna in central Brazil”.",
+   "works_count": 240,
+   "h_index": 22,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 233
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 114
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 46
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 39
+    },
+    {
+     "name": "Bird parasitology and diseases",
+     "count": 34
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1515_26A",
@@ -2121,7 +2208,27 @@
    "Doug Warrick",
    "Tom Hahn",
    "Jamie Cornelius"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5143700025",
+   "research_summary": "Olivia Noonan (Oregon State University) publishes mainly on avian ecology and behavior, animal behavior and reproduction and physiological and biochemical adaptations (1 publications since 2026). Approach: physiology/endocrinology, morphology/museum collections and genomics/genetics; focal taxa: songbirds/passerines; regions: Mexico; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Tail of turmoil: Incidental observations of lost rectrices associated with freezing rain events”.",
+   "works_count": 1,
+   "h_index": 0,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 1
+    },
+    {
+     "name": "Physiological and biochemical adaptations",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1530_21A",
@@ -2564,7 +2671,36 @@
   "authors": [
    "Jennifer Phillips",
    "Aurora Schermbeck"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5034876955",
+   "orcid": "0000-0002-0014-2995",
+   "research_summary": "Jennifer Phillips (Washington State University) publishes mainly on animal vocal communication and behavior, avian ecology and behavior and animal behavior and reproduction (49 publications since 2015, h-index 20). Approach: acoustics/bioacoustics, experiments/behaviour and field surveys/monitoring; focal taxa: songbirds/passerines; orientation: mainly applied (conservation/management). At IOC 2026: “Song structure and resource holding potential in habitat specialist, the Black-capped Vireo (Vireo atricapilla)”.",
+   "works_count": 49,
+   "h_index": 20,
+   "top_topics": [
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 31
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 23
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 23
+    },
+    {
+     "name": "Marine animal studies overview",
+     "count": 12
+    },
+    {
+     "name": "Noise Effects and Management",
+     "count": 12
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1545_25B",
@@ -3976,7 +4112,27 @@
    "Sarah Sheldon",
    "Jaelean Carrero",
    "Diego Sustaita"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5005609269",
+   "research_summary": "Elizabeth de Moya (Universidad de Guadalajara) publishes mainly on helminth infection and control, dermatological diseases and infestations and bird parasitology and diseases (1 publications since 2021, h-index 1). Approach: disease/parasitology; orientation: mainly applied (conservation/management). At IOC 2026: “The Design, Implementation, and Analysis of Automated Weighing Stations for the San Clemente Loggerhead Shrike”.",
+   "works_count": 1,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Helminth infection and control",
+     "count": 1
+    },
+    {
+     "name": "Dermatological diseases and infestations",
+     "count": 1
+    },
+    {
+     "name": "Bird parasitology and diseases",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-01_1645_25A",
@@ -4348,7 +4504,36 @@
   "authors": [
    "Nicholas Mundy",
    "Olivia Healey"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5039088285",
+   "orcid": "0000-0002-5545-1517",
+   "research_summary": "Nicholas Mundy (University of Cambridge) publishes mainly on animal behavior and reproduction, melanin and skin pigmentation and genetic diversity and population structure (193 publications since 1993, h-index 47). Approach: genomics/genetics, morphology/museum collections and phylogenetics/systematics; focal taxa: songbirds/passerines and galliforms/poultry; regions: Africa and North America; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Structural variation in a carotenoid gene and the convergent evolution of red coloration in birds”.",
+   "works_count": 193,
+   "h_index": 47,
+   "top_topics": [
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 85
+    },
+    {
+     "name": "melanin and skin pigmentation",
+     "count": 76
+    },
+    {
+     "name": "Genetic diversity and population structure",
+     "count": 74
+    },
+    {
+     "name": "Primate Behavior and Ecology",
+     "count": 52
+    },
+    {
+     "name": "Evolution and Genetic Dynamics",
+     "count": 45
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-02_1000_25B",
@@ -4417,30 +4602,31 @@
    "Ricardo Rozzi Rozzi"
   ],
   "presenter_profile": {
-   "openalex_id": "A5128470435",
-   "research_summary": "Ricardo Rozzi Rozzi (University of North Texas; Institute of Ecology and Biodiversity; Universidad de Magallanes) publishes mainly on avian ecology and behavior, animal ecology and behavior studies and ecology and vegetation dynamics studies (21 publications since 1987, h-index 1). Approach: experiments/behaviour; regions: Antarctica/Southern Ocean and Southern South America; orientation: mainly applied (conservation/management). At IOC 2026: “New flights in Ethno-ornithology: twenty winged poems of love”.",
-   "works_count": 21,
-   "h_index": 1,
+   "openalex_id": "A5039273860",
+   "orcid": "0000-0001-5265-8726",
+   "research_summary": "Ricardo Rozzi Rozzi (University of North Texas; Cary Institute of Ecosystem Studies; Universidad de Magallanes) publishes mainly on environmental and cultural studies in latin america and beyond, environmental philosophy and ethics and ecology and vegetation dynamics studies (313 publications since 1961, h-index 46). Approach: genomics/genetics, disease/parasitology and acoustics/bioacoustics; focal taxa: woodpeckers and songbirds/passerines; regions: Southern South America and Antarctica/Southern Ocean; orientation: mainly applied (conservation/management). At IOC 2026: “New flights in Ethno-ornithology: twenty winged poems of love”.",
+   "works_count": 313,
+   "h_index": 46,
    "top_topics": [
     {
-     "name": "Avian ecology and behavior",
-     "count": 6
+     "name": "Environmental and Cultural Studies in Latin America and Beyond",
+     "count": 128
     },
     {
-     "name": "Animal Ecology and Behavior Studies",
-     "count": 5
+     "name": "Environmental Philosophy and Ethics",
+     "count": 75
     },
     {
      "name": "Ecology and Vegetation Dynamics Studies",
-     "count": 4
+     "count": 50
     },
     {
-     "name": "Freshwater macroinvertebrate diversity and ecology",
-     "count": 4
+     "name": "Avian ecology and behavior",
+     "count": 48
     },
     {
-     "name": "Polar Research and Ecology",
-     "count": 4
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 40
     }
    ]
   }
@@ -5571,30 +5757,31 @@
    "Wilian Aguilar-Cordero"
   ],
   "presenter_profile": {
-   "openalex_id": "A5088051315",
-   "research_summary": "Juan Chablé-Santos (Autonomous University of Yucatán) publishes mainly on avian ecology and behavior, insect-plant interactions and control and wildlife ecology and conservation (2 publications since 2018, h-index 2). Approach: experiments/behaviour and stable isotopes/diet; focal taxa: pigeons/doves and galliforms/poultry; regions: Mexico; orientation: mainly applied (conservation/management). At IOC 2026: “Traditional Knowledge And Use Of Wild Birds In A Mayan Community In Yucatán, Mexico”.",
-   "works_count": 2,
-   "h_index": 2,
+   "openalex_id": "A5090031855",
+   "orcid": "0000-0002-4267-3049",
+   "research_summary": "Juan Chablé-Santos (Autonomous University of Yucatán) publishes mainly on parasite biology and host interactions, helminth infection and control and bird parasitology and diseases (67 publications since 1995, h-index 13). Approach: disease/parasitology, genomics/genetics and stable isotopes/diet; focal taxa: pigeons/doves and galliforms/poultry; regions: Mexico; orientation: mainly applied (conservation/management). At IOC 2026: “Traditional Knowledge And Use Of Wild Birds In A Mayan Community In Yucatán, Mexico”.",
+   "works_count": 67,
+   "h_index": 13,
    "top_topics": [
     {
-     "name": "Avian ecology and behavior",
-     "count": 1
+     "name": "Parasite Biology and Host Interactions",
+     "count": 29
     },
     {
-     "name": "Insect-Plant Interactions and Control",
-     "count": 1
+     "name": "Helminth infection and control",
+     "count": 29
+    },
+    {
+     "name": "Bird parasitology and diseases",
+     "count": 18
     },
     {
      "name": "Wildlife Ecology and Conservation",
-     "count": 1
+     "count": 10
     },
     {
-     "name": "Plant and animal studies",
-     "count": 1
-    },
-    {
-     "name": "Insect and Arachnid Ecology and Behavior",
-     "count": 1
+     "name": "Genetic diversity and population structure",
+     "count": 7
     }
    ]
   }
@@ -5677,7 +5864,36 @@
    "Michael G. Harvey",
    "Elizabeth P. Derryberry",
    "Joseph A. Tobias"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5134822252",
+   "orcid": "0000-0001-7471-7635",
+   "research_summary": "Jingyi Yang (Imperial College London) publishes mainly on avian ecology and behavior, animal behavior and reproduction and animal vocal communication and behavior (26 publications since 2022, h-index 5). Approach: acoustics/bioacoustics, statistical/ecological modelling and phylogenetics/systematics; focal taxa: songbirds/passerines; regions: Africa; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Song complexity in suboscine birds: evolutionary drivers and ecological constraints”.",
+   "works_count": 26,
+   "h_index": 5,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 20
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 17
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 10
+    },
+    {
+     "name": "Morphological variations and asymmetry",
+     "count": 6
+    },
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 3
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-02_1500_22-23",
@@ -7145,7 +7361,36 @@
    "Susanne Fritz",
    "Matthias Schleuning",
    "Joseph Tobias"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5006956107",
+   "orcid": "0000-0002-4085-636X",
+   "research_summary": "Susanne Fritz (Goethe University Frankfurt; German Centre for Integrative Biodiversity Research; Senckenberg - Leibniz Institution for Biodiversity and Earth System Research; Senckenberg Biodiversity and Climate Research Centre; Senckenberg Institute for Plant Form and Function Jena; Friedrich Schiller University Jena; University of Tübingen) publishes mainly on ecology and vegetation dynamics studies, evolution and paleontology studies and species distribution and climate change (122 publications since 2008, h-index 36). Approach: phylogenetics/systematics, morphology/museum collections and genomics/genetics; focal taxa: songbirds/passerines; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Accessible and dynamic global trait data for bird species and specimens: The AVONET database and R package”.",
+   "works_count": 122,
+   "h_index": 36,
+   "top_topics": [
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 73
+    },
+    {
+     "name": "Evolution and Paleontology Studies",
+     "count": 44
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 43
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 33
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 28
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-02_1615_25B",
@@ -7210,7 +7455,36 @@
   "authors": [
    "Thomas Ryan",
    "Eduardo Palacios Castro"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5025485663",
+   "orcid": "0000-0002-2750-0983",
+   "research_summary": "Thomas Ryan (Cornell University; Cornell Lab of Ornithology) publishes mainly on animal behavior and reproduction, statistical methods and applications and avian ecology and behavior (102 publications since 1888, h-index 20). Approach: experiments/behaviour, physiology/endocrinology and statistical/ecological modelling; focal taxa: songbirds/passerines and seabirds; regions: North America and Mexico; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “The Least Tern, a bird without borders: population connectivity among nesting colonies in California and Mexico”.",
+   "works_count": 102,
+   "h_index": 20,
+   "top_topics": [
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 13
+    },
+    {
+     "name": "Statistical Methods and Applications",
+     "count": 13
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 10
+    },
+    {
+     "name": "Probability and Statistical Research",
+     "count": 10
+    },
+    {
+     "name": "Academic and Historical Perspectives in Psychology",
+     "count": 9
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-02_1615_27A",
@@ -7620,36 +7894,7 @@
    "Vishwa Jagati",
    "V. V. Robin",
    "Sampath Seneviratne"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5080222038",
-   "orcid": "0000-0002-1447-4181",
-   "research_summary": "Archita Sharma (Indian Institute of Science Education and Research, Tirupati; Panjab University; Texas A&M University) publishes mainly on biofuel production and bioconversion, anaerobic digestion and biogas production and tissue engineering and regenerative medicine (40 publications since 2017, h-index 15). Approach: genomics/genetics, phylogenetics/systematics and acoustics/bioacoustics; focal taxa: songbirds/passerines; regions: Asia; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Investigating cryptic speciation patterns across forest birds in South Asia using phylogenomics”.",
-   "works_count": 40,
-   "h_index": 15,
-   "top_topics": [
-    {
-     "name": "Biofuel production and bioconversion",
-     "count": 7
-    },
-    {
-     "name": "Anaerobic Digestion and Biogas Production",
-     "count": 6
-    },
-    {
-     "name": "Tissue Engineering and Regenerative Medicine",
-     "count": 5
-    },
-    {
-     "name": "Hydrogels: synthesis, properties, applications",
-     "count": 4
-    },
-    {
-     "name": "Enzyme Catalysis and Immobilization",
-     "count": 4
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "2026-12-02_1645_26B",
@@ -7986,7 +8231,36 @@
    "Patrick Hart",
    "Amanda Navine",
    "Tom Denton"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5091877917",
+   "orcid": "0000-0003-4781-8785",
+   "research_summary": "Patrick Hart (University of Hawaii at Hilo) publishes mainly on avian ecology and behavior, animal vocal communication and behavior and animal ecology and behavior studies (123 publications since 2003, h-index 28). Approach: acoustics/bioacoustics, field surveys/monitoring and disease/parasitology; focal taxa: songbirds/passerines and corvids; regions: Australasia/Pacific; orientation: mainly applied (conservation/management). At IOC 2026: “Towards estimating bird abundance using passive acoustic monitoring and AI”.",
+   "works_count": 123,
+   "h_index": 28,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 93
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 57
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 36
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 28
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 25
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-03_1000_25B",
@@ -8539,36 +8813,7 @@
    "Liying Su",
    "Qing Xu",
    "Wei Wu"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5100424542",
-   "orcid": "0000-0003-3366-3137",
-   "research_summary": "Yong Wang (University of Electronic Science and Technology of China; Sun Yat-sen University; Tianjin Chengjian University; Peking University; Tencent (China); Chengdu University of Technology; Chongqing University of Arts and Sciences; Chuzhou University; State Key Laboratory of Aerodynamics; Chongqing University of Technology) publishes mainly on synthetic aperture radar (sar) applications and techniques, advanced sar imaging techniques and soil moisture and remote sensing (962 publications since 1988, h-index 53). Approach: statistical/ecological modelling, genomics/genetics and phylogenetics/systematics; focal taxa: songbirds/passerines; regions: Asia; orientation: a mix of fundamental and applied questions. At IOC 2026: “Movement Ecology Across Scales: Geographic Drivers of Migration Timing Override Phylogenetic Effects in East Asian Passerines”.",
-   "works_count": 962,
-   "h_index": 53,
-   "top_topics": [
-    {
-     "name": "Synthetic Aperture Radar (SAR) Applications and Techniques",
-     "count": 137
-    },
-    {
-     "name": "Advanced SAR Imaging Techniques",
-     "count": 101
-    },
-    {
-     "name": "Soil Moisture and Remote Sensing",
-     "count": 71
-    },
-    {
-     "name": "Geological and Geochemical Analysis",
-     "count": 64
-    },
-    {
-     "name": "Geochemistry and Geochronology of Asian Mineral Deposits",
-     "count": 56
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "2026-12-03_1100_21A",
@@ -8588,7 +8833,36 @@
   "authors": [
    "Samuel Jones",
    "Benjamin Freeman"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5002078712",
+   "orcid": "0000-0002-8123-986X",
+   "research_summary": "Samuel Jones (Georgia Institute of Technology; University of Cyprus) publishes mainly on avian ecology and behavior, species distribution and climate change and sars-cov-2 and covid-19 research (54 publications since 2014, h-index 13). Approach: field surveys/monitoring, physiology/endocrinology and experiments/behaviour; focal taxa: songbirds/passerines, raptors and parrots; regions: Africa and Central America; orientation: mainly applied (conservation/management). At IOC 2026: “Lowland Biotic Attrition in action in Central Americas wet tropics”.",
+   "works_count": 54,
+   "h_index": 13,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 36
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 19
+    },
+    {
+     "name": "SARS-CoV-2 and COVID-19 Research",
+     "count": 13
+    },
+    {
+     "name": "COVID-19 epidemiological studies",
+     "count": 13
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 12
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-03_1100_21B",
@@ -9880,7 +10154,27 @@
    "Grigory Evtukh",
    "Rauri Bowie",
    "Nicholas Friedman"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5033343578",
+   "research_summary": "Grigory Evtukh publishes mainly on avian ecology and behavior, melanin and skin pigmentation and comparative animal anatomy studies (1 publications since 2019, h-index 1). Approach: morphology/museum collections, phylogenetics/systematics and statistical/ecological modelling; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Similar niches, different bills: environmental and geographic drivers of bill shape evolutionary rates in Sunbirds”.",
+   "works_count": 1,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "melanin and skin pigmentation",
+     "count": 1
+    },
+    {
+     "name": "Comparative Animal Anatomy Studies",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-03_1515_26B",
@@ -10837,7 +11131,36 @@
    "Emily McKinnon",
    "François Vézina",
    "Oliver Love"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5113051610",
+   "orcid": "0009-0008-0205-1924",
+   "research_summary": "Rachel Dow (University of Michigan) publishes mainly on bacterial genetics and biotechnology, cardiac electrophysiology and arrhythmias and avian ecology and behavior (6 publications since 2023, h-index 4). Approach: experiments/behaviour, nest/breeding studies and genomics/genetics; focal taxa: songbirds/passerines; regions: Arctic and North America; orientation: mainly applied (conservation/management). At IOC 2026: “Behavioural adaptive capacity of an Arctic-songbird to urbanization”.",
+   "works_count": 6,
+   "h_index": 4,
+   "top_topics": [
+    {
+     "name": "Bacterial Genetics and Biotechnology",
+     "count": 3
+    },
+    {
+     "name": "Cardiac electrophysiology and arrhythmias",
+     "count": 2
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 1
+    },
+    {
+     "name": "Photosynthetic Processes and Mechanisms",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-03_1600_25A",
@@ -13245,7 +13568,35 @@
    "Greg Golet",
    "Kirsti Carr",
    "Ian Souza-Cole"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5045666445",
+   "research_summary": "Kenneth Glynn (Oregon State University) publishes mainly on avian ecology and behavior, environmental toxicology and ecotoxicology and heavy metals in environment (7 publications since 2021, h-index 3). Approach: physiology/endocrinology, citizen science and experiments/behaviour; focal taxa: songbirds/passerines and shorebirds; regions: North America; orientation: mainly applied (conservation/management). At IOC 2026: “Can rice farms sustain shorebirds in Central California? First physiological assessment of Dunlin (Calidris alpina) wintering in managed agricultural fields”.",
+   "works_count": 7,
+   "h_index": 3,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 5
+    },
+    {
+     "name": "Environmental Toxicology and Ecotoxicology",
+     "count": 3
+    },
+    {
+     "name": "Heavy metals in environment",
+     "count": 2
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 2
+    },
+    {
+     "name": "Heavy Metal Exposure and Toxicity",
+     "count": 2
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-04_1515_21B",
@@ -13415,7 +13766,27 @@
    "Julian Moulton",
    "Brian Smith",
    "Agusto Luzuriaga"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5053055354",
+   "research_summary": "Julian Moulton publishes mainly on avian ecology and behavior, species distribution and climate change and bird parasitology and diseases (1 publications since 1995, h-index 1). Approach: phylogenetics/systematics, genomics/genetics and morphology/museum collections; focal taxa: parrots and shorebirds; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Incorporating modes of phenotypic evolution into species delimitation of Psittacara parakeets”.",
+   "works_count": 1,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 1
+    },
+    {
+     "name": "Bird parasitology and diseases",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-04_1530_22-23",
@@ -14568,7 +14939,36 @@
    "James Saracco",
    "Steven Albert",
    "Morgan Tingley"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5059714391",
+   "orcid": "0000-0002-6404-7823",
+   "research_summary": "Joanna Wu (University of California, Los Angeles) publishes mainly on avian ecology and behavior, species distribution and climate change and animal behavior and reproduction (51 publications since 2009, h-index 14). Approach: statistical/ecological modelling, experiments/behaviour and field surveys/monitoring; focal taxa: songbirds/passerines and owls; regions: North America, Neotropics and Australasia/Pacific; orientation: mainly applied (conservation/management). At IOC 2026: “Do female and male birds use different habitats? Sex-based segregation of nonbreeding habitat in Neotropical migrants”.",
+   "works_count": 51,
+   "h_index": 14,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 36
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 16
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 12
+    },
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 10
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 9
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-04_1615_21A",
@@ -14720,30 +15120,31 @@
    "José Antonio Donázar"
   ],
   "presenter_profile": {
-   "openalex_id": "A5122173262",
-   "research_summary": "Antonio-Román Muñoz (Universidad de Málaga) publishes mainly on avian ecology and behavior, species distribution and climate change and wildlife ecology and conservation (5 publications since 2024, h-index 1). Approach: genomics/genetics, field surveys/monitoring and tracking/telemetry; focal taxa: raptors; regions: Europe; orientation: mainly applied (conservation/management). At IOC 2026: “Integration with Griffon Vultures and hybridization drive European settlement under genetic risk in the Critically Endangered Rüppell’s Vulture”.",
-   "works_count": 5,
-   "h_index": 1,
+   "openalex_id": "A5027549680",
+   "orcid": "0000-0002-0253-7632",
+   "research_summary": "Antonio-Román Muñoz (Universidad de Málaga) publishes mainly on avian ecology and behavior, wildlife ecology and conservation and species distribution and climate change (124 publications since 1995, h-index 30). Approach: statistical/ecological modelling, genomics/genetics and disease/parasitology; focal taxa: raptors, cuckoos/brood parasites and parrots; regions: Europe, Africa and Mediterranean; orientation: mainly applied (conservation/management). At IOC 2026: “Integration with Griffon Vultures and hybridization drive European settlement under genetic risk in the Critically Endangered Rüppell’s Vulture”.",
+   "works_count": 124,
+   "h_index": 30,
    "top_topics": [
     {
      "name": "Avian ecology and behavior",
-     "count": 4
-    },
-    {
-     "name": "Species Distribution and Climate Change",
-     "count": 3
+     "count": 84
     },
     {
      "name": "Wildlife Ecology and Conservation",
-     "count": 2
+     "count": 57
     },
     {
-     "name": "Genetic diversity and population structure",
-     "count": 1
+     "name": "Species Distribution and Climate Change",
+     "count": 52
     },
     {
-     "name": "Animal Behavior and Reproduction",
-     "count": 1
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 33
+    },
+    {
+     "name": "Wildlife-Road Interactions and Conservation",
+     "count": 22
     }
    ]
   }
@@ -15267,7 +15668,36 @@
    "Kerry Kenwood",
    "Dilan Praat",
    "Krista De Groot"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5024820081",
+   "orcid": "0000-0001-8890-4503",
+   "research_summary": "Elizabeth Gow (Environment and Climate Change Canada; Simon Fraser University; University of Guelph; McMaster University) publishes mainly on avian ecology and behavior, wildlife ecology and conservation and animal behavior and reproduction (68 publications since 2005, h-index 22). Approach: nest/breeding studies, tracking/telemetry and stable isotopes/diet; focal taxa: songbirds/passerines and woodpeckers; regions: North America; orientation: mainly applied (conservation/management). At IOC 2026: “Mass and body condition variation in non-breeding birds in the Metro Vancouver Region, British Columbia, Canada”.",
+   "works_count": 68,
+   "h_index": 22,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 54
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 33
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 29
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 15
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 13
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-04_1645_21B",
@@ -17475,7 +17905,36 @@
    "L. Martin Vallejos",
    "Jayme A. Prevedello",
    "Maria Alice Alves"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5073213033",
+   "orcid": "0000-0002-7229-6598",
+   "research_summary": "L. Martin Vallejos (Universidade do Estado do Rio de Janeiro) publishes mainly on avian ecology and behavior, species distribution and climate change and wildlife ecology and conservation (13 publications since 2013, h-index 4). Approach: acoustics/bioacoustics, field surveys/monitoring and experiments/behaviour; focal taxa: parrots and hummingbirds; regions: Andes; orientation: mainly applied (conservation/management). At IOC 2026: “Edge effects fade with elevation in birds, acoustic detection cann't detect them in an altitudinal gradient in the Tropical Andes”.",
+   "works_count": 13,
+   "h_index": 4,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 13
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 7
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 6
+    },
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 4
+    },
+    {
+     "name": "Botany and Plant Ecology Studies",
+     "count": 3
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-05_1515_22-23",
@@ -17911,7 +18370,28 @@
    "Vincent Knowles",
    "Hui Yu",
    "Raoul Mulder"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5117710610",
+   "orcid": "0009-0006-8313-2376",
+   "research_summary": "Vincent Knowles (The University of Melbourne) publishes mainly on avian ecology and behavior, animal behavior and reproduction and wildlife ecology and conservation (2 publications since 2025). Approach: tracking/telemetry and experiments/behaviour; focal taxa: waterfowl; regions: Australasia/Pacific; orientation: mainly applied (conservation/management). At IOC 2026: “Movement syndromes of Cape Barren Geese revealed through multi-year tracking”.",
+   "works_count": 2,
+   "h_index": 0,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 2
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 2
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 2
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-05_1530_25A",
@@ -17956,30 +18436,31 @@
    "Johan Nilsson"
   ],
   "presenter_profile": {
-   "openalex_id": "A5128265449",
-   "research_summary": "Jan-Åke Nilsson (Lund University) publishes mainly on avian ecology and behavior, parasite biology and host interactions and bird parasitology and diseases (3 publications since 2026, h-index 1). Approach: nest/breeding studies, disease/parasitology and physiology/endocrinology; focal taxa: songbirds/passerines; orientation: a mix of fundamental and applied questions. At IOC 2026: “Circulating levels of glucose in the blood as a factor influencing work rate in Marsh Tits”.",
-   "works_count": 3,
-   "h_index": 1,
+   "openalex_id": "A5007464106",
+   "orcid": "0000-0001-8982-1064",
+   "research_summary": "Jan-Åke Nilsson (Lund University) publishes mainly on avian ecology and behavior, animal behavior and reproduction and physiological and biochemical adaptations (305 publications since 1970, h-index 68). Approach: physiology/endocrinology, nest/breeding studies and disease/parasitology; focal taxa: songbirds/passerines; regions: Europe and Africa; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Circulating levels of glucose in the blood as a factor influencing work rate in Marsh Tits”.",
+   "works_count": 305,
+   "h_index": 68,
    "top_topics": [
     {
      "name": "Avian ecology and behavior",
-     "count": 3
-    },
-    {
-     "name": "Parasite Biology and Host Interactions",
-     "count": 2
-    },
-    {
-     "name": "Bird parasitology and diseases",
-     "count": 2
+     "count": 121
     },
     {
      "name": "Animal Behavior and Reproduction",
-     "count": 1
+     "count": 113
     },
     {
      "name": "Physiological and biochemical adaptations",
-     "count": 1
+     "count": 53
+    },
+    {
+     "name": "Bone health and osteoporosis research",
+     "count": 37
+    },
+    {
+     "name": "Rheumatoid Arthritis Research and Therapies",
+     "count": 32
     }
    ]
   }
@@ -18151,7 +18632,36 @@
   "authors": [
    "Peter Dunn",
    "Linda Whittingham"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5050991292",
+   "orcid": "0000-0002-7450-4194",
+   "research_summary": "Peter Dunn (University of Wisconsin–Milwaukee) publishes mainly on animal behavior and reproduction, avian ecology and behavior and genetic diversity and population structure (260 publications since 1985, h-index 68). Approach: nest/breeding studies, genomics/genetics and physiology/endocrinology; focal taxa: songbirds/passerines, galliforms/poultry and corvids; regions: North America; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Climate change beyond timing and temperature: slowing wind speed is increasing food availability and reproductive success in tree swallows”.",
+   "works_count": 260,
+   "h_index": 68,
+   "top_topics": [
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 165
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 143
+    },
+    {
+     "name": "Genetic diversity and population structure",
+     "count": 73
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 67
+    },
+    {
+     "name": "Evolution and Genetic Dynamics",
+     "count": 30
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-05_1545_21A",
@@ -18783,35 +19293,7 @@
   "affiliation": "Murray-Goulburn Branch of BirdLife Australia",
   "authors": [
    "Diana Flora Padron Novoa"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5065949792",
-   "research_summary": "Diana Flora Padron Novoa (Universidad Nacional Abierta y a Distancia) publishes mainly on animal nutrition and physiology, aquaculture nutrition and growth and livestock and poultry management (19 publications since 2007, h-index 6). Approach: citizen science, physiology/endocrinology and field surveys/monitoring; focal taxa: waterfowl and galliforms/poultry; regions: Australasia/Pacific; orientation: mainly applied (conservation/management). At IOC 2026: “Community-Led Riparian Restoration Enhances Urban Bird Communities and Black Swan Breeding in Southeastern Australia”.",
-   "works_count": 19,
-   "h_index": 6,
-   "top_topics": [
-    {
-     "name": "Animal Nutrition and Physiology",
-     "count": 14
-    },
-    {
-     "name": "Aquaculture Nutrition and Growth",
-     "count": 9
-    },
-    {
-     "name": "Livestock and Poultry Management",
-     "count": 7
-    },
-    {
-     "name": "Meat and Animal Product Quality",
-     "count": 4
-    },
-    {
-     "name": "Livestock Farming and Management",
-     "count": 4
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "2026-12-05_1615_21B",
@@ -19217,7 +19699,36 @@
    "Nancy Mahony",
    "Joseph Manthey",
    "Kristen Ruegg"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5053650297",
+   "orcid": "0000-0001-5407-5751",
+   "research_summary": "Johanna Beam (Texas Tech University; Pennsylvania State University; Colorado State University) publishes mainly on avian ecology and behavior, wildlife ecology and conservation and animal ecology and behavior studies (12 publications since 2021, h-index 2). Approach: genomics/genetics, experiments/behaviour and morphology/museum collections; focal taxa: songbirds/passerines; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Interplay between structural variants and local adaptation in Horned Lark”.",
+   "works_count": 12,
+   "h_index": 2,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 10
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 6
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 5
+    },
+    {
+     "name": "Genetic diversity and population structure",
+     "count": 4
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 4
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-05_1630_25B",
@@ -19292,7 +19803,35 @@
    "Jessica Liddell",
    "Carly Ziter",
    "Barbara Frei"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5108326677",
+   "research_summary": "Mackenzie Guest (Concordia University) publishes mainly on diverse aspects of tourism research, avian ecology and behavior and wildlife ecology and conservation (2 publications since 2003, h-index 2). Approach: experiments/behaviour, stable isotopes/diet and acoustics/bioacoustics; focal taxa: songbirds/passerines; regions: North America; orientation: mainly applied (conservation/management). At IOC 2026: “Residential Yards Provide Important Habitat for Birds, Especially during Migration”.",
+   "works_count": 2,
+   "h_index": 2,
+   "top_topics": [
+    {
+     "name": "Diverse Aspects of Tourism Research",
+     "count": 1
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 1
+    },
+    {
+     "name": "Conservation, Biodiversity, and Resource Management",
+     "count": 1
+    },
+    {
+     "name": "Recreation, Leisure, Wilderness Management",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "2026-12-05_1630_26B",
@@ -20029,7 +20568,36 @@
    "Niles August Kramer",
    "Brian Tilston Smith",
    "Paul Sweet"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5058623333",
+   "orcid": "0000-0003-1126-0150",
+   "research_summary": "Sahid Martin Robles Bello (Universidad Nacional Autónoma de México) publishes mainly on genetic diversity and population structure, avian ecology and behavior and animal behavior and reproduction (28 publications since 2020, h-index 4). Approach: morphology/museum collections, genomics/genetics and phylogenetics/systematics; focal taxa: hummingbirds; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Ongoing collection efforts at the American Museum of Natural History”.",
+   "works_count": 28,
+   "h_index": 4,
+   "top_topics": [
+    {
+     "name": "Genetic diversity and population structure",
+     "count": 28
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 25
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 16
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 4
+    },
+    {
+     "name": "Evolution and Paleontology Studies",
+     "count": 4
+    }
+   ]
+  }
  },
  {
   "id": "P1-08",
@@ -20314,7 +20882,35 @@
    "Jennifer Gill",
    "Catriona Morrison",
    "Robert Robinson"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5018501126",
+   "research_summary": "Sarah Binnie (University of East Anglia) publishes mainly on ecology and vegetation dynamics studies, avian ecology and behavior and wildlife ecology and conservation (2 publications since 2019, h-index 1). Approach: field surveys/monitoring, citizen science and experiments/behaviour; regions: Europe and Brazil; orientation: mainly applied (conservation/management). At IOC 2026: “Productivity of European Landbirds is Positively Associated with Flying Insect Abundance at Breeding Sites”.",
+   "works_count": 2,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 1
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 1
+    },
+    {
+     "name": "Animal Ecology and Behavior Studies",
+     "count": 1
+    },
+    {
+     "name": "Lepidoptera: Biology and Taxonomy",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "P1-16",
@@ -20981,7 +21577,35 @@
   "authors": [
    "Dorothy Zahor",
    "Jamie Cornelius"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5074510760",
+   "research_summary": "Dorothy Zahor (Oregon State University) publishes mainly on avian ecology and behavior, environmental toxicology and ecotoxicology and heavy metals in environment (8 publications since 2021, h-index 3). Approach: stable isotopes/diet, statistical/ecological modelling and experiments/behaviour; focal taxa: songbirds/passerines; regions: Mexico; orientation: mainly applied (conservation/management). At IOC 2026: “Feline Fright: Predator relevance influences songbird responses to a house cat model”.",
+   "works_count": 8,
+   "h_index": 3,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 5
+    },
+    {
+     "name": "Environmental Toxicology and Ecotoxicology",
+     "count": 3
+    },
+    {
+     "name": "Heavy metals in environment",
+     "count": 2
+    },
+    {
+     "name": "Wildlife Ecology and Conservation",
+     "count": 2
+    },
+    {
+     "name": "Heavy Metal Exposure and Toxicity",
+     "count": 2
+    }
+   ]
+  }
  },
  {
   "id": "P1-37",
@@ -22106,35 +22730,7 @@
   "authors": [
    "Diana Isabel Calderon Guevara",
    "Katherine Renton"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5041998969",
-   "research_summary": "Diana Isabel Calderon Guevara (Universidad Santo Tomás; Universidad Santo Tomás; University of Santo Tomas) publishes mainly on knowledge management and sharing, urban and freight transport logistics and food supply chain traceability (3 publications since 2017, h-index 1). Approach: nest/breeding studies and field surveys/monitoring; focal taxa: parrots; regions: Mexico; orientation: mainly applied (conservation/management). At IOC 2026: “Influence of hurricane disturbance on reproductive ecology of the Orange-fronted Parakeet (Eupsittula canicularis)”.",
-   "works_count": 3,
-   "h_index": 1,
-   "top_topics": [
-    {
-     "name": "Knowledge Management and Sharing",
-     "count": 1
-    },
-    {
-     "name": "Urban and Freight Transport Logistics",
-     "count": 1
-    },
-    {
-     "name": "Food Supply Chain Traceability",
-     "count": 1
-    },
-    {
-     "name": "Management Systems and Quality Improvement",
-     "count": 1
-    },
-    {
-     "name": "Strategic Planning and Analysis",
-     "count": 1
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "P2-13",
@@ -22262,36 +22858,7 @@
    "Patricia Escalante Pliego",
    "Melquicedec Escalante Vargas",
    "Monserrat Gaspar Argote"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5018557307",
-   "orcid": "0000-0003-2311-0205",
-   "research_summary": "Arturo Peralta Jiménez (Brigham and Women's Hospital; Harvard University; Dana-Farber Cancer Institute; Dana-Farber Brigham Cancer Center) publishes mainly on cancer genomics and diagnostics, cancer immunotherapy and biomarkers and lung cancer treatments and mutations (48 publications since 2017, h-index 13). Approach: genomics/genetics, physiology/endocrinology and disease/parasitology; focal taxa: parrots; regions: Mexico; orientation: a mix of fundamental and applied questions. At IOC 2026: “Genetic evidence reveals diverse geographical origins of confiscated parrots in a seizure event in Mexico City in 2023”.",
-   "works_count": 48,
-   "h_index": 13,
-   "top_topics": [
-    {
-     "name": "Cancer Genomics and Diagnostics",
-     "count": 17
-    },
-    {
-     "name": "Cancer Immunotherapy and Biomarkers",
-     "count": 16
-    },
-    {
-     "name": "Lung Cancer Treatments and Mutations",
-     "count": 14
-    },
-    {
-     "name": "HER2/EGFR in Cancer Research",
-     "count": 14
-    },
-    {
-     "name": "Cancer Cells and Metastasis",
-     "count": 13
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "P2-17",
@@ -22727,30 +23294,31 @@
    "Rianne Pinxten"
   ],
   "presenter_profile": {
-   "openalex_id": "A5143917392",
-   "research_summary": "Marcel Eens (Tunghai University) publishes mainly on avian ecology and behavior, animal behavior and reproduction and animal vocal communication and behavior (4 publications since 2023). Approach: experiments/behaviour, physiology/endocrinology and genomics/genetics; focal taxa: songbirds/passerines; orientation: a mix of fundamental and applied questions. At IOC 2026: “The great tit (Parus major) as a model species for experimental studies of artificial light at night (ALAN)”.",
-   "works_count": 4,
-   "h_index": 0,
+   "openalex_id": "A5034894819",
+   "orcid": "0000-0001-7538-3542",
+   "research_summary": "Marcel Eens (University of Antwerp) publishes mainly on animal behavior and reproduction, avian ecology and behavior and animal vocal communication and behavior (616 publications since 1988, h-index 80). Approach: experiments/behaviour, physiology/endocrinology and nest/breeding studies; focal taxa: songbirds/passerines, seabirds and raptors; regions: Europe and Antarctica/Southern Ocean; orientation: mainly applied (conservation/management). At IOC 2026: “The great tit (Parus major) as a model species for experimental studies of artificial light at night (ALAN)”.",
+   "works_count": 616,
+   "h_index": 80,
    "top_topics": [
     {
-     "name": "Avian ecology and behavior",
-     "count": 3
+     "name": "Animal Behavior and Reproduction",
+     "count": 347
     },
     {
-     "name": "Animal Behavior and Reproduction",
-     "count": 2
+     "name": "Avian ecology and behavior",
+     "count": 284
     },
     {
      "name": "Animal Vocal Communication and Behavior",
-     "count": 2
+     "count": 184
     },
     {
-     "name": "Physiological and biochemical adaptations",
-     "count": 1
+     "name": "Environmental Toxicology and Ecotoxicology",
+     "count": 140
     },
     {
-     "name": "Impact of Light on Environment and Health",
-     "count": 1
+     "name": "Toxic Organic Pollutants Impact",
+     "count": 99
     }
    ]
   }
@@ -22827,7 +23395,36 @@
    "Sarahy Contreras Martínez",
    "Juana Patricia Hernández Rodríguez",
    "Katherine Renton"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5041021594",
+   "orcid": "0009-0002-9847-4898",
+   "research_summary": "Eugenia María Sentíes Aguilar (Universidad Nacional Autónoma de México) publishes mainly on plant and animal studies, ecology and vegetation dynamics studies and avian ecology and behavior (9 publications since 2013, h-index 2). Approach: statistical/ecological modelling, phylogenetics/systematics and experiments/behaviour; focal taxa: hummingbirds; regions: Mexico; orientation: mainly applied (conservation/management). At IOC 2026: “Huitzil, Revista Mexicana de Ornitología: A Historical and Contemporary Overview of Birds in Mexico”.",
+   "works_count": 9,
+   "h_index": 2,
+   "top_topics": [
+    {
+     "name": "Plant and animal studies",
+     "count": 6
+    },
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 4
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 4
+    },
+    {
+     "name": "Plant Diversity and Evolution",
+     "count": 2
+    },
+    {
+     "name": "Insect and Arachnid Ecology and Behavior",
+     "count": 2
+    }
+   ]
+  }
  },
  {
   "id": "P2-31",
@@ -23189,36 +23786,7 @@
    "Xiaocan Chen",
    "Swapnil Mishra",
    "Lu Dong"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5100382965",
-   "orcid": "0000-0003-3087-2638",
-   "research_summary": "Xinyi Wang (Jimei University; Bengbu Medical College; Shanxi University; Chinese Academy of Sciences; Northeast Institute of Geography and Agroecology; Shandong First Medical University; Chongqing Three Gorges Medical College) publishes mainly on adsorption and biosorption for pollutant removal, viral infections and outbreaks research and environmental remediation with nanomaterials (151 publications since 2003, h-index 30). Approach: disease/parasitology, statistical/ecological modelling and physiology/endocrinology; focal taxa: shorebirds; regions: Asia; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Host-pathogen network and eco-evolutionary drivers of avian influenza transmission in wild birds”.",
-   "works_count": 151,
-   "h_index": 30,
-   "top_topics": [
-    {
-     "name": "Adsorption and biosorption for pollutant removal",
-     "count": 7
-    },
-    {
-     "name": "Viral Infections and Outbreaks Research",
-     "count": 7
-    },
-    {
-     "name": "Environmental remediation with nanomaterials",
-     "count": 6
-    },
-    {
-     "name": "Mosquito-borne diseases and control",
-     "count": 5
-    },
-    {
-     "name": "Thyroid Disorders and Treatments",
-     "count": 5
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "P2-45",
@@ -23803,21 +24371,30 @@
    "René Quispe"
   ],
   "presenter_profile": {
-   "openalex_id": "A5160844104",
-   "research_summary": "Sebastián Maya-Miranda (Universidad de Chile) publishes mainly on avian ecology and behavior, animal behavior and reproduction and animal vocal communication and behavior (1 publications since 2026). Approach: acoustics/bioacoustics and experiments/behaviour; focal taxa: songbirds/passerines; regions: Southern South America. At IOC 2026: “From mainland to island: geographic variation in dawn song dialects of the Diuca Finch across Chile”.",
-   "works_count": 1,
-   "h_index": 0,
+   "openalex_id": "A5105017752",
+   "orcid": "0000-0001-6103-6152",
+   "research_summary": "Sebastián Maya-Miranda (Institute of Ecology and Biodiversity; Universidad de Chile) publishes mainly on amphibian and reptile biology, avian ecology and behavior and species distribution and climate change (6 publications since 2024, h-index 2). Approach: acoustics/bioacoustics and experiments/behaviour; focal taxa: songbirds/passerines; regions: Southern South America; orientation: mainly applied (conservation/management). At IOC 2026: “From mainland to island: geographic variation in dawn song dialects of the Diuca Finch across Chile”.",
+   "works_count": 6,
+   "h_index": 2,
    "top_topics": [
     {
-     "name": "Avian ecology and behavior",
-     "count": 1
+     "name": "Amphibian and Reptile Biology",
+     "count": 3
     },
     {
-     "name": "Animal Behavior and Reproduction",
-     "count": 1
+     "name": "Avian ecology and behavior",
+     "count": 2
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 2
     },
     {
      "name": "Animal Vocal Communication and Behavior",
+     "count": 2
+    },
+    {
+     "name": "Animal Behavior and Reproduction",
      "count": 1
     }
    ]
@@ -24274,7 +24851,35 @@
    "Samuel Jones",
    "Ovidio Jaramillo",
    "Benjamin Freeman"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5091929099",
+   "research_summary": "Zachary Ginn (Colorado College) publishes mainly on plant and animal studies, insect and arachnid ecology and behavior and ecology and vegetation dynamics studies (3 publications since 2023, h-index 1). Approach: citizen science, field surveys/monitoring and statistical/ecological modelling; focal taxa: songbirds/passerines; regions: Arctic, Central America and North America; orientation: mainly applied (conservation/management). At IOC 2026: “Citizen science provides evidence for mountaintop extirpation and community shifts in the Darién Highlands of Panama”.",
+   "works_count": 3,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Plant and animal studies",
+     "count": 3
+    },
+    {
+     "name": "Insect and Arachnid Ecology and Behavior",
+     "count": 3
+    },
+    {
+     "name": "Ecology and Vegetation Dynamics Studies",
+     "count": 1
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Climate change and permafrost",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "P3-20",
@@ -24299,31 +24904,31 @@
    "Pinjia Que"
   ],
   "presenter_profile": {
-   "openalex_id": "A5114928605",
+   "openalex_id": "A5010375497",
    "orcid": "0000-0003-1063-7198",
-   "research_summary": "Zhengwang Zhang (Beijing Normal University) publishes mainly on avian ecology and behavior, wildlife ecology and conservation and animal behavior and reproduction (22 publications since 2016, h-index 2). Approach: tracking/telemetry, nest/breeding studies and disease/parasitology; focal taxa: shorebirds, songbirds/passerines and cuckoos/brood parasites; regions: Asia; orientation: a mix of fundamental and applied questions. At IOC 2026: “Wintering destination links spatial consistency with migration schedules in Kentish Plovers”.",
-   "works_count": 22,
-   "h_index": 2,
+   "research_summary": "Zhengwang Zhang (Beijing Normal University; Sichuan Agricultural University) publishes mainly on avian ecology and behavior, wildlife ecology and conservation and animal behavior and reproduction (247 publications since 1994, h-index 34). Approach: nest/breeding studies, genomics/genetics and citizen science; focal taxa: shorebirds, songbirds/passerines and galliforms/poultry; regions: Asia and Arctic; orientation: a mix of fundamental and applied questions. At IOC 2026: “Wintering destination links spatial consistency with migration schedules in Kentish Plovers”.",
+   "works_count": 247,
+   "h_index": 34,
    "top_topics": [
     {
      "name": "Avian ecology and behavior",
-     "count": 19
+     "count": 181
     },
     {
      "name": "Wildlife Ecology and Conservation",
-     "count": 9
+     "count": 76
     },
     {
      "name": "Animal Behavior and Reproduction",
-     "count": 7
+     "count": 70
     },
     {
      "name": "Species Distribution and Climate Change",
-     "count": 4
+     "count": 57
     },
     {
-     "name": "Bird parasitology and diseases",
-     "count": 4
+     "name": "Genetic diversity and population structure",
+     "count": 44
     }
    ]
   }
@@ -24508,7 +25113,36 @@
    "Stephen Ferguson",
    "James Barr",
    "William Bateman"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5045247861",
+   "orcid": "0000-0003-1577-2727",
+   "research_summary": "Stephen Ferguson (St. Norbert College) publishes mainly on animal behavior and reproduction, avian ecology and behavior and circadian rhythm and melatonin (19 publications since 1994, h-index 9). Approach: experiments/behaviour, acoustics/bioacoustics and physiology/endocrinology; focal taxa: seabirds and corvids; orientation: mainly applied (conservation/management). At IOC 2026: “Antipredator responses are context-driven in an island population of Silver Gulls”.",
+   "works_count": 19,
+   "h_index": 9,
+   "top_topics": [
+    {
+     "name": "Animal Behavior and Reproduction",
+     "count": 9
+    },
+    {
+     "name": "Avian ecology and behavior",
+     "count": 6
+    },
+    {
+     "name": "Circadian rhythm and melatonin",
+     "count": 5
+    },
+    {
+     "name": "Animal Vocal Communication and Behavior",
+     "count": 5
+    },
+    {
+     "name": "Impact of Light on Environment and Health",
+     "count": 5
+    }
+   ]
+  }
  },
  {
   "id": "P3-27",
@@ -24668,36 +25302,7 @@
   "authors": [
    "Aparecida Carina Alves de Souza",
    "Maria Alice dos Santos Alves"
-  ],
-  "presenter_profile": {
-   "openalex_id": "A5068579846",
-   "orcid": "0000-0001-6757-9975",
-   "research_summary": "Aparecida Carina Alves de Souza (Universidade Estadual do Ceará) publishes mainly on marine biology and ecology research, crustacean biology and ecology and subterranean biodiversity and taxonomy (35 publications since 1987, h-index 9). Approach: phylogenetics/systematics; regions: Brazil, Neotropics and Amazonia; orientation: mainly applied (conservation/management). At IOC 2026: “Birdwatching: reflections on the awakening of human environmental consciousness in contemporary society”.",
-   "works_count": 35,
-   "h_index": 9,
-   "top_topics": [
-    {
-     "name": "Marine Biology and Ecology Research",
-     "count": 21
-    },
-    {
-     "name": "Crustacean biology and ecology",
-     "count": 21
-    },
-    {
-     "name": "Subterranean biodiversity and taxonomy",
-     "count": 20
-    },
-    {
-     "name": "Invertebrate Taxonomy and Ecology",
-     "count": 8
-    },
-    {
-     "name": "Bat Biology and Ecology Studies",
-     "count": 6
-    }
-   ]
-  }
+  ]
  },
  {
   "id": "P3-32",
@@ -24770,7 +25375,27 @@
    "Helen Dariana Pineda Moraga",
    "Saul Antonio Hernandez Garay",
    "David Ernesto Palacios Hernandez"
-  ]
+  ],
+  "presenter_profile": {
+   "openalex_id": "A5092250777",
+   "research_summary": "Estefania Isabel Muñoz Salas (Centro de Investigación Científica y de Educación Superior de Ensenada) publishes mainly on avian ecology and behavior, marine animal studies overview and species distribution and climate change (1 publications since 2023, h-index 1). Approach: field surveys/monitoring, statistical/ecological modelling and experiments/behaviour; focal taxa: songbirds/passerines and shorebirds; regions: Central America; orientation: mainly applied (conservation/management). At IOC 2026: “From Habitat Models to Long-Term Monitoring of Willow Flycatcher in Eastern El Salvador”.",
+   "works_count": 1,
+   "h_index": 1,
+   "top_topics": [
+    {
+     "name": "Avian ecology and behavior",
+     "count": 1
+    },
+    {
+     "name": "Marine animal studies overview",
+     "count": 1
+    },
+    {
+     "name": "Species Distribution and Climate Change",
+     "count": 1
+    }
+   ]
+  }
  },
  {
   "id": "P3-34",
@@ -25088,30 +25713,31 @@
    "Ananias A Escalante"
   ],
   "presenter_profile": {
-   "openalex_id": "A5112458270",
-   "research_summary": "Maria Andreina Pacheco (Temple University) publishes mainly on avian ecology and behavior, animal behavior and reproduction and primate behavior and ecology (3 publications since 2019). Approach: disease/parasitology, genomics/genetics and experiments/behaviour; focal taxa: raptors; regions: North America; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Mitogenomic Haemosporidian Diversity in Northeastern Birds of Prey”.",
-   "works_count": 3,
-   "h_index": 0,
+   "openalex_id": "A5067843754",
+   "orcid": "0000-0002-5682-7299",
+   "research_summary": "Maria Andreina Pacheco (Temple University) publishes mainly on bird parasitology and diseases, parasite biology and host interactions and malaria research and control (104 publications since 1997, h-index 35). Approach: disease/parasitology, genomics/genetics and phylogenetics/systematics; focal taxa: raptors, songbirds/passerines and parrots; regions: Neotropics, Brazil and North America; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Mitogenomic Haemosporidian Diversity in Northeastern Birds of Prey”.",
+   "works_count": 104,
+   "h_index": 35,
    "top_topics": [
     {
-     "name": "Avian ecology and behavior",
-     "count": 3
-    },
-    {
-     "name": "Animal Behavior and Reproduction",
-     "count": 2
-    },
-    {
-     "name": "Primate Behavior and Ecology",
-     "count": 1
+     "name": "Bird parasitology and diseases",
+     "count": 80
     },
     {
      "name": "Parasite Biology and Host Interactions",
-     "count": 1
+     "count": 45
     },
     {
-     "name": "Animal Vocal Communication and Behavior",
-     "count": 1
+     "name": "Malaria Research and Control",
+     "count": 44
+    },
+    {
+     "name": "Genetic diversity and population structure",
+     "count": 25
+    },
+    {
+     "name": "Diptera species taxonomy and behavior",
+     "count": 24
     }
    ]
   }
@@ -25248,31 +25874,31 @@
    "Ren Lai"
   ],
   "presenter_profile": {
-   "openalex_id": "A5057839887",
-   "orcid": "0000-0001-5440-2070",
-   "research_summary": "Lei Luo (Jinan University; Harbin Institute of Technology; University of Jinan; First Affiliated Hospital of Jinan University) publishes mainly on coal combustion and slurry processing, advanced biosensing and bioanalysis techniques and catalytic processes in materials science (90 publications since 2007, h-index 32). Approach: genomics/genetics, physiology/endocrinology and experiments/behaviour; focal taxa: pigeons/doves and herons/wading birds; orientation: mainly fundamental (evolution/mechanisms). At IOC 2026: “Mechanistic study on stearoylcarnitine-activated OTOP1 in regulating non-shivering thermogenesis in avian skeletal muscle”.",
-   "works_count": 90,
-   "h_index": 32,
+   "openalex_id": "A5100779201",
+   "orcid": "0000-0001-8235-351X",
+   "research_summary": "Lei Luo (Central South University; China University of Petroleum, Beijing; Sichuan University; West China Hospital of Sichuan University; ZheJiang Institute For Food and Drug Control) publishes mainly on effects and risks of endocrine disrupting chemicals, advanced neural network applications and toxic organic pollutants impact (84 publications since 2003, h-index 20). Approach: physiology/endocrinology, genomics/genetics and statistical/ecological modelling; focal taxa: pigeons/doves and rails; regions: Asia; orientation: a mix of fundamental and applied questions. At IOC 2026: “Mechanistic study on stearoylcarnitine-activated OTOP1 in regulating non-shivering thermogenesis in avian skeletal muscle”.",
+   "works_count": 84,
+   "h_index": 20,
    "top_topics": [
     {
-     "name": "Coal Combustion and Slurry Processing",
-     "count": 12
+     "name": "Effects and risks of endocrine disrupting chemicals",
+     "count": 6
     },
     {
-     "name": "Advanced biosensing and bioanalysis techniques",
-     "count": 11
+     "name": "Advanced Neural Network Applications",
+     "count": 5
+    },
+    {
+     "name": "Toxic Organic Pollutants Impact",
+     "count": 5
     },
     {
      "name": "Catalytic Processes in Materials Science",
-     "count": 8
+     "count": 5
     },
     {
-     "name": "Catalysts for Methane Reforming",
-     "count": 7
-    },
-    {
-     "name": "Extracellular vesicles in disease",
-     "count": 7
+     "name": "Remote Sensing in Agriculture",
+     "count": 4
     }
    ]
   }

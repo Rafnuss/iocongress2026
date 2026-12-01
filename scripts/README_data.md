@@ -147,20 +147,23 @@ For each presenter, the script:
      of every institution in the candidate's OpenAlex history (1.0, or 0.85 if the match is before 2018).
      Otherwise, significant-word overlap with institution names counts 0.7–0.8. Generic words such as
      "life", "biological" or "station" don't count. Same country only counts 0.2.
-   * **topics**: the share of the candidate's topic counts in biology or environment fields
-     (`bio`), and in bird-related topics (`bird`).
-4. Assigns a confidence:
+   * **topics**: the share of the candidate's topic counts in organismal-biology subfields (`bio`:
+     ecology, evolution and systematics, genetics, zoology, physiology, parasitology, behavioural
+     neuroscience and the like; not biochemistry or materials), and in bird-related topics (`bird`).
+4. Assigns a confidence. A ROR match scores ≥ 0.85; a match on institution-name words scores 0.7–0.8.
 
 | confidence | rule | profile filled? |
 |---|---|---|
-| high | institution ≥ 0.7, and biology or bird topics (or a brand-new profile with ≤ 3 works) | yes |
-| medium | institution ≥ 0.7 without a topic signal, or bird-topic share ≥ 0.1 with no competing bird-topic homonym | yes |
-| low | name and biology fit, but no institution evidence, or ambiguous between homonyms | no; the candidate is described in `match_reason` |
-| none | no name-compatible candidate, or a name match with no institution or biology signal | no |
+| high | ROR institution match and (biology or bird topics, or a brand-new profile with ≤ 3 works); or a name-word institution match plus bird topics | yes |
+| medium | ROR match with some biology (≥ 0.2) or bird signal; or a name-word institution match with biology ≥ 0.4; or bird-topic share ≥ 0.1 with no competing bird-topic homonym; or a rare name (≤ 2 compatible profiles) at the right institution (ROR) | yes |
+| low | biology or bird fit, but no institution evidence or ambiguous between homonyms | no; the candidate is described in `match_reason` |
+| none | no name-compatible candidate, or no biology or institution signal | no |
+
+Swapped-order names ("Yan Hao" vs "Hao Yan") need bird topics.
 
 When several profiles qualify, which happens because OpenAlex often splits one person across profiles, the
-script picks the one with the best institution evidence, then the strongest biology/bird share, then the
-most works. The others are listed in `match_reason`.
+script picks the one with a ROR institution match, then bird topics, then the most works (so the
+328-work profile wins over a 1-work duplicate). The others are listed in `match_reason`.
 
 ### research_summary template
 
@@ -181,21 +184,25 @@ Unmatched presenters get the same second and third sentences, built from their I
 
 ### Results (2026-12-01)
 
-616 unique presenters, covering all 620 abstracts:
+616 unique presenters, covering all 620 abstracts. The run used the free API key and the search
+fallback for every presenter below medium.
 
 | confidence | presenters |
 |---|---|
-| high | 368 (59.7%) |
-| medium | 56 (9.1%) |
-| low | 88 (14.3%) |
-| none | 104 (16.9%) |
+| high | 377 (61.2%) |
+| medium | 69 (11.2%) |
+| low | 72 (11.7%) |
+| none | 98 (15.9%) |
 
-That makes 68.8% high or medium. The paid search fallback has run for 52 presenters so far, from
-the start of the alphabet to about "D". Running it with an API key for the rest should move more of
-the low and none presenters up.
+That makes 72.4% high or medium.
 
-Spot checks: all plenary speakers match the right profile (Helm, Tobias, Mouritsen, Rheindt, Osipova,
-Shankar, Lei, Küpper), as do Van Doren, Rico-Guevara and Julia A. Clarke.
+Spot checks:
+* All plenary speakers match the right profile (Helm, Tobias, Mouritsen, Rheindt, Osipova, Shankar, Lei,
+  Küpper, Santiago-Alarcon), as do Van Doren, Rico-Guevara, Kirschel and Julia A. Clarke.
+* Rejected wrong candidates include:
+  * a DNA-nanotechnology "Hao Yan" for Yan Hao
+  * a 962-work merged "Yong Wang" profile
+  * "Diana Milena Torres Novoa" for Diana Flora Padron Novoa
 
 ## Known gaps
 
