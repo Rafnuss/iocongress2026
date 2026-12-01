@@ -1,0 +1,12 @@
+# personal files made by the recommend workflow
+data/my-profile.json
+data/my-picks.json
+data/candidates.json
+# caches
+data/scholar_cache/
+__pycache__/
+.venv/
+venv/
+.DS_Store
+.claude/settings.local.json
+.claude/launch.json

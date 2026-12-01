@@ -1,0 +1,15 @@
+{
+  "name": "IOC 2026 Planner (unofficial)",
+  "short_name": "IOC 2026",
+  "description": "Plan and follow the parallel sessions of the 29th International Ornithological Congress, Mérida 2026.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f5",
+  "theme_color": "#0e7c86",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
